@@ -5,7 +5,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
@@ -16,4 +16,10 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           auto-config: false
+      - name: Fetch compiled Mathlib dependencies for MC-0005
+        working-directory: problems/0005-abc-spectral-radius
+        run: |
+          lake exe cache get Mathlib.Analysis.Real.Sqrt Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity Mathlib.Tactic.FieldSimp Mathlib.Tactic.Ring Mathlib.Tactic.GCongr Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Algebra.Order.BigOperators.Group.Finset
       - run: python scripts/catalog.py check
+      - name: Compare the ABC spectrum and certificate through order six
+        run: node problems/0005-abc-spectral-radius/Check.mjs

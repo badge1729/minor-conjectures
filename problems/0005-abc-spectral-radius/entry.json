@@ -1,0 +1,17 @@
+{
+  "title": "ABC spectral radius at √2",
+  "result": "Paths lie below √2. Cycles and the four short claws attain it. All other connected graphs lie above it.",
+  "topics": [
+    "Graph theory",
+    "Spectral graph theory"
+  ],
+  "keywords": [
+    "atom-bond connectivity",
+    "Lin et al.",
+    "subdivided claw"
+  ],
+  "source": "arXiv",
+  "reference": "2008.00689 · Conjecture 4.1",
+  "url": "https://arxiv.org/pdf/2008.00689#page=15",
+  "theorem": "ABC.classification"
+}

@@ -3,6 +3,7 @@ import argparse
 import json
 import re
 import subprocess
+import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -78,8 +79,17 @@ def render(items):
 def audit(e):
     path = PROBLEMS / e["slug"] / "Proof.lean"
     name = e["theorem"]
-    source = path.read_text("utf-8") + f"\n#print axioms {name}\n"
-    run = subprocess.run(["lean", "--stdin"], cwd=ROOT, input=source, text=True,
+    folder = path.parent
+    if (folder / "lakefile.toml").is_file():
+        require((folder / "lake-manifest.json").is_file(), f"{folder}: missing dependency lock")
+        subprocess.run(["lake", "build", "Proof"], cwd=folder, check=True)
+        cmd = ["lake", "env", "lean", "--stdin"]
+        source = "import Proof\n"
+    else:
+        cmd = ["lean", "--stdin"]
+        source = path.read_text("utf-8")
+    source += f"\n#print axioms {name}\n"
+    run = subprocess.run(cmd, cwd=folder, input=source, text=True,
                          encoding="utf-8", stdout=subprocess.PIPE)
     print(e["code"], run.stdout.strip())
     run.check_returncode()
@@ -94,6 +104,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("command", choices=["build", "check", "search"])
     parser.add_argument("terms", nargs="*")
+    parser.add_argument("--core-only", action="store_true",
+                        help="Check the full catalog but skip proofs with Lake dependencies")
     args = parser.parse_args()
     items = list(entries())
     if args.command == "search":
@@ -120,10 +132,15 @@ def main():
     if args.command == "check":
         subprocess.run(["lean", "--version"], cwd=ROOT, check=True)
         for e in items:
+            if args.core_only and (PROBLEMS / e["slug"] / "lakefile.toml").is_file():
+                print(f"{e['code']} skipped (--core-only)")
+                continue
             audit(e)
 
 
 if __name__ == "__main__":
+    # Keep mathematical symbols intact when Windows redirects the output.
+    sys.stdout.reconfigure(encoding="utf-8")
     try:
         main()
     except (ValueError, OSError, subprocess.CalledProcessError) as exc:
