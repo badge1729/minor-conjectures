@@ -1,0 +1,123 @@
+% Standalone source. Compile with Tectonic or run pdflatex twice.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={A329369 with one missing binary digit},pdfauthor={badge1729},pdfsubject={MC-0003}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.08}
+\raggedbottom
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sect}[1]{\par\addvspace{12pt}{\large\bfseries #1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textit{#1.}\enspace}
+\newcommand{\summary}[1]{\begin{quote}\small\textbf{Abstract.} #1\end{quote}}
+\newcommand{\verification}[1]{\par\medskip{\small\raggedright\textit{\href{https://github.com/badge1729/minor-conjectures/blob/main/problems/0003-missing-binary-digit/Proof.lean}{Lean formalization.}}\enspace #1\par}}
+\newcommand{\refs}{\sect{References}\small\raggedright}
+\newcommand{\refitem}[2]{\par\hangindent=1.8em\makebox[1.8em][l]{[#1]}#2\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries A329369 with one missing binary digit\par}
+\vspace{3pt}
+badge1729\quad$\cdot$\quad MC-0003
+\end{center}
+\summary{We evaluate A329369 on binary words consisting of a run of ones, one zero, a second run of ones and any number of trailing zeros. A single weighted Stirling row gives a division-free algorithm. Expanding the row by finite differences proves the sum proposed in MathOverflow question~434911.}
+
+\sect{1. The recurrence and the compact formula}
+For $t>0$, let $q(t)$ be the number of trailing zeros in the binary expansion of $t$. The sequence in~[1,2] is determined by $a(0)=1$, $a(2t+1)=a(t)$ for $t\ge0$ and
+\[
+   a(2t)=a(t)+a(t-2^{q(t)})+a(2t-2^{q(t)})\qquad(t>0).
+\]
+Each argument on the right is nonnegative and strictly smaller than the input, proving existence and uniqueness by recursion.
+
+Let $S(r,i)$ be a Stirling number of the second kind, with $S(0,0)=1$ and entries outside the row set to zero. In particular,
+\[
+ S(r+1,i)=S(r,i-1)+iS(r,i),\qquad S(r,0)=0\quad(r>0).
+\]
+\begin{theorem}
+Let $n,m,p$ be integers with $n>2$, $m\ge0$ and $0<p<n-1$. Set $r=n-p$. Start with $f_0(i)=iS(r,i)$ and perform $p$ updates
+\[
+          f_{t+1}(i)=f_t(i-1)+i f_t(i)\quad (i\ge1),\qquad f_t(0)=0 .
+\]
+Then
+\[
+ \displaystyle
+ a\bigl(2^m(2^n-2^p-1)\bigr)
+   =\sum_{i=1}^{n}(-1)^{n-i}i!\,i^m f_p(i).
+\]
+\end{theorem}
+
+\lead{Example}Take $n=4$, $p=2$, $m=0$. The input is $11=(1011)_2$. Starting with the row $(1,2)$, the two updates give $(1,5,2)$ and $(1,11,11,2)$. The signed sum is $-1+22-66+48=3$. This agrees with $a(11)=a(5)=a(2)=3$ from the original recurrence.
+
+\newpage
+\sect{2. How a binary digit changes the coefficients}
+For $z\ge0$ write $B_z(m)=a(2^m z)$. Appending a zero to $z$ gives $B_{2z}(m)=B_z(m+1)$. For a one, the odd rule and the even rule with $t=2^m(2z+1)$ give
+\begin{align}
+ B_{2z+1}(0)&=B_z(0),\notag\\
+ B_{2z+1}(m+1)&=B_{2z+1}(m)+B_z(m+1)+B_{4z+1}(m).
+ \label{rec}
+\end{align}
+
+For a finite row $c$ supported on positive indices, extended by zeros, put
+\[
+ F_c(m)=\sum_{i\ge1}c_i i^m,\qquad
+ (Ic)_i=ic_i,\qquad (Dc)_i=i(c_{i-1}-c_i).
+\]
+\begin{lemma}
+If $B_z=F_c$, then $B_{2z}=F_{Ic}$ and $B_{2z+1}=F_{Dc}$.
+\end{lemma}
+\begin{proof}
+The even rule follows by shifting $m$. For the odd rule, first sum the differences to obtain
+\[
+ \sum_{i\ge1}i(c_{i-1}-c_i)=\sum_{i\ge1}c_i.
+\]
+This proves the claim at $m=0$. By expansion,
+\[
+ i(Dc)_i=(Dc)_i+ic_i+\bigl(D(Ic)\bigr)_i.
+\]
+Multiply by $i^m$ and sum. This gives precisely \eqref{rec}, since $B_{2z}=F_{Ic}$. Formally the induction on $m$ is simultaneous for all pairs $(z,c)$ with $B_z=F_c$. At the step, apply it both to $(z,c)$ and to $(2z,Ic)$ to account for $B_{4z+1}(m)$.
+\end{proof}
+
+\lead{Reading the word}For a row supported on $1,\ldots,d$, factor out the signed factorial by writing $c_i=(-1)^{d-i}i!f(i)$. The odd update becomes
+\[
+       (Dc)_i=(-1)^{d+1-i}i!\bigl(f(i-1)+if(i)\bigr).
+\]
+It raises the row length to $d+1$. The even update simply multiplies $f(i)$ by $i$.
+
+The constant $B_0=1$ has the single coefficient $S(1,1)=1$. The binary digits of $2^n-2^p-1$ are $r-1$ ones, a zero and $p$ ones. The first run therefore produces $S(r,i)$, the zero produces $f_0(i)$ and the last run produces $f_p(i)$. The final row has length $n$. Evaluating at $m$ accounts for the trailing zeros and proves Theorem~1.
+
+\newpage
+\sect{3. Recovering the proposed closed form}
+For $0\le j\le i$, define
+\[
+ H_{p,j}(i)=\frac{1}{j!}\sum_{k=0}^j(-1)^k\binom jk(i-k)^p,
+\]
+with $0^0=1$. Set $H_{p,j}(i)=0$ for $j<0$ or $j>i$. Splitting the factor $i-k$ and using $k\binom jk=j\binom{j-1}{k-1}$ gives, for $0\le j\le i$ and $i\ge1$,
+\[
+ H_{p+1,j}(i)=iH_{p,j}(i)+H_{p,j-1}(i-1).
+\]
+The initial row is $H_{0,j}(i)=\mathbf{1}_{j=0}$. At $i=0$ we have $H_{p,0}(0)=0^p$. Thus the divisions are exact, $H_{p,j}(i)=0$ for $j>p$, and $H_{p,p}(i)=1$ for $i\ge p$.
+
+\lead{Expansion}Write $(Uf)(i)=f(i-1)+if(i)$ for $i\ge1$, with zero boundary at $i=0$. For $f(0)=0$, induction using the recurrence for $H$ yields
+\[
+ (U^p f)(i)=\sum_{j=0}^{\min(p,i)}f(i-j)H_{p,j}(i).
+\]
+Indeed the term $i(U^pf)(i)$ provides the first part of the recurrence and reindexing $(U^pf)(i-1)$ provides the second.
+
+Apply this identity to $f_0(i)=iS(r,i)$ and split $i-j=(i-p+1)+(p-j-1)$. The first part uses $U^p S(r,\cdot)=S(n,\cdot)$. The second part vanishes at $j=p-1$ and contributes $-S(r,i-p)$ at $j=p$ with our zero convention. Hence
+\[
+ \begin{aligned}
+ f_p(i)={}&(i-p+1)S(n,i)-S(r,i-p)\\
+          &+\sum_{j=0}^{p-2}(p-j-1)S(r,i-j)H_{p,j}(i).
+ \end{aligned}
+\]
+The sum is empty for $p=1$. Substitution in Theorem~1 gives the proposed formula in~[1]. The row update on page one avoids this alternating inner sum entirely.
+
+\verification{Lean 4.34.1 checks both formulas and uniqueness of the sequence in the namespace \texttt{MissingDigit}.}
+\refs
+\refitem{1}{user231922, \href{https://mathoverflow.net/questions/434911/closed-form-for-a2m2n-2p-1}{MathOverflow question 434911}, 19 November 2022.}
+\refitem{2}{OEIS, \href{https://oeis.org/A329369}{A329369} (the sequence) and \href{https://oeis.org/A007814}{A007814} (binary valuation).}
+\end{document}

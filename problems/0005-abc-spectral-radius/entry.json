@@ -1,6 +1,6 @@
 {
   "title": "ABC spectral radius at √2",
-  "result": "Paths lie below √2. Cycles and the four short claws attain it. All other connected graphs lie above it.",
+  "result": "Among connected simple graphs on at least four vertices, paths lie below √2, cycles and four short claws attain it, and all others lie above it.",
   "topics": [
     "Graph theory",
     "Spectral graph theory"

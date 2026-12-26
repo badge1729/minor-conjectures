@@ -1,0 +1,139 @@
+% Standalone source. Compile with Tectonic or run pdflatex twice.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Friedman's nine-cell sum-product polyomino},pdfauthor={badge1729},pdfsubject={MC-0001}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.08}
+\raggedbottom
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sect}[1]{\par\addvspace{12pt}{\large\bfseries #1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textit{#1.}\enspace}
+\newcommand{\summary}[1]{\begin{quote}\small\textbf{Abstract.} #1\end{quote}}
+\newcommand{\verification}[1]{\par\medskip{\small\raggedright\textit{\href{https://github.com/badge1729/minor-conjectures/blob/main/problems/0001-friedman-nine/Proof.lean}{Lean formalization.}}\enspace #1\par}}
+\newcommand{\refs}{\sect{References}\small\raggedright}
+\newcommand{\refitem}[2]{\par\hangindent=1.8em\makebox[1.8em][l]{[#1]}#2\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Friedman's nine-cell sum-product polyomino\par}
+\vspace{3pt}
+badge1729\quad$\cdot$\quad MC-0001
+\end{center}
+\summary{For the first nine-cell diagram in Friedman's list of unknown cases, a single filling minimizes both the common row sum and the common column product. We give an infinite family of fillings and reduce both optimality claims to a finite square test.}
+
+\sect{1. The problem and the two minima}
+Fill the occupied cells of the left-hand diagram with distinct positive integers. The four row sums must all be equal, as must the four column products. Empty cells do not contribute. The right-hand diagram gives a simultaneous optimum.
+\newcommand{\cell}[1]{\fbox{\makebox[24pt]{\strut$#1$}}}
+\begin{center}
+\setlength{\tabcolsep}{0pt}\setlength{\fboxsep}{3pt}\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{cccc}
+\cell{a}&\cell{b}&&\\
+\cell{c}&\cell{d}&&\\
+&\cell{e}&\cell{f}&\cell{g}\\
+&&\cell{h}&\cell{i}
+\end{tabular}
+\hspace{28pt}
+\begin{tabular}{cccc}
+\cell{520}&\cell{26}&&\\
+\cell{126}&\cell{420}&&\\
+&\cell{6}&\cell{360}&\cell{180}\\
+&&\cell{182}&\cell{364}
+\end{tabular}
+\end{center}
+In symbols, the constraints are
+\[
+  S=a+b=c+d=e+f+g=h+i,\qquad P=ac=bde=fh=gi.
+\]
+\begin{theorem}
+Every such filling satisfies $S\ge546$ and $P\ge65\,520$. Equality holds in both inequalities for the displayed filling. There are infinitely many fillings, with unbounded row sums.
+\end{theorem}
+
+For example, the third row sums to $6+360+180=546$, and the product down the second column is $26\cdot420\cdot6=65\,520$. Direct substitution verifies the other equalities.
+
+\lead{Scope}The question comes from Erich Friedman's October 2018 \emph{Math Magic} problem~[1]. The page also credits George Sicherman with an equivalent shape. The product $52\,920$ printed there is below the minimum proved here. Our claim concerns the specified arrangement only.
+
+\newpage
+\sect{2. A family of fillings}
+For each integer $u\ge0$, set the entries as follows. Each row gives the coefficients of a polynomial $Au^2+Bu+C$.
+\begin{center}
+\begin{tabular}{crrr@{\qquad\qquad}crrr}
+\toprule
+Cell & $A$ & $B$ & $C$ & Cell & $A$ & $B$ & $C$\\
+\midrule
+$a$ &567&1086&520 & $f$ &378&738&360\\
+$b$ &0&27&26      & $g$ &189&369&180\\
+$c$ &126&252&126  & $h$ &189&371&182\\
+$d$ &441&861&420  & $i$ &378&742&364\\
+$e$ &0&6&6        & & & &\\
+\bottomrule
+\end{tabular}
+\end{center}
+Coefficient comparison gives $0<e<b<c<g<h<f<i<d<a$. Expanding the four products gives the same polynomial, and all four row sums equal
+\[
+  S=567u^2+1113u+546.
+\]
+At $u=0$ the constant terms recover the filling on page one. As $u$ increases, $S$ tends to infinity.
+
+\sect{3. The constraints on an arbitrary filling}
+\begin{lemma}
+There is a positive integer $v$ such that $bd=Sv$ and $b+d=S+v-ev$.
+\end{lemma}
+\begin{proof}
+Expand $(S-b)(S-d)=bde$. Also, $Sfg=(h+i)fg=P(f+g)$ and $f+g=S-e$. Thus
+\[
+ S(b+d)+bde=S^2+bd,\qquad Sfg+bde^2=Sbde.
+\]
+Modulo $S$, the first identity gives $bd\equiv bde$. Multiplication by $e$ gives $bde\equiv bde^2$, and the second identity gives $bde^2\equiv0$. Write $bd=Sv$ and divide the first identity by $S$.
+\end{proof}
+
+Write $h=t\ell$ and $i=tm$ with $\gcd(\ell,m)=1$. Since $fh=gi$, we have $f=nm$ and $g=n\ell$ for some positive integer $n$. Let $L=\ell+m$. Now $S=tL$ and $e=(t-n)L$, so $j=t-n>0$. Cancelling $t$ in $fh=bde$ yields
+\[
+ n\ell m=L^2jv.
+\]
+As $\gcd(L,\ell m)=1$, it follows that $n=L^2N$ for a positive integer $N$. Hence
+\[
+ N\ell m=jv,\qquad S=(n+j)L,\qquad P=(n+j)n\ell m.
+\]
+
+\newpage
+\sect{4. A finite obstruction to either improvement}
+Since $h\ne i$, we have $\ell\ne m$ and $L\ge3$. If $n\ge256$, then $S\ge768$ and $P\ge256^2=65\,536$. Any improvement in \emph{either} bound therefore requires
+\[
+ 3\le L\le15,\quad 1\le\ell<L,\quad m=L-\ell,\quad
+ 1\le N\le\lfloor255/L^2\rfloor,\quad j\mid N\ell m,\quad j>0.
+\]
+Put $v=N\ell m/j$ and $T=S+v-jLv$. The lemma shows that $b,d$ are roots of $X^2-TX+Sv=0$. Hence $D=T^2-4Sv=(b-d)^2$ must be a square.
+
+\lead{Reproducible check}This Python check includes noncoprime $\ell,m$ as well.
+\begin{small}
+\begin{verbatim}
+from math import isqrt
+count = better = 0
+for L in range(3, 16):
+    for l in range(1, L):
+        m = L - l
+        if l == m: continue
+        for N in range(1, 255 // (L*L) + 1):
+            n, M = L*L*N, N*l*m
+            for j in range(1, M + 1):
+                if M % j: continue
+                count += 1
+                S, P, v = (n+j)*L, (n+j)*n*l*m, M//j
+                if S >= 546 and P >= 65520: continue
+                better += 1
+                D = (S + v - j*L*v)**2 - 4*S*v
+                assert D < 0 or isqrt(D)**2 != D
+assert (count, better) == (1960, 464)
+\end{verbatim}
+\end{small}
+Of the 1,960 tuples, 464 improve at least one numerical bound. None passes the square test. This proves the two lower bounds and completes the theorem.
+
+\verification{In Lean 4.34.1, \texttt{nineFinite} checks the finite obstruction in the kernel and \texttt{nineBounds} proves coverage. The theorem \texttt{friedmanNine} combines both minima with the witness and the unbounded family.}
+\refs
+\refitem{1}{Erich Friedman, \href{https://erich-friedman.github.io/mathmagic/1018.html}{\emph{Math Magic}, October 2018}, first nine-cell diagram under \emph{Unknown Cases}.}
+\end{document}

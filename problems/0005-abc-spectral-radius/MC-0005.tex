@@ -1,0 +1,138 @@
+% Standalone source. Compile with Tectonic or run pdflatex twice.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={The ABC spectral radius at the square root of two},pdfauthor={badge1729},pdfsubject={MC-0005}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.08}
+\raggedbottom
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sect}[1]{\par\addvspace{12pt}{\large\bfseries #1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textit{#1.}\enspace}
+\newcommand{\summary}[1]{\begin{quote}\small\textbf{Abstract.} #1\end{quote}}
+\newcommand{\verification}[1]{\par\medskip{\small\raggedright\textit{\href{https://github.com/badge1729/minor-conjectures/blob/main/problems/0005-abc-spectral-radius/Proof.lean}{Lean formalization.}}\enspace #1\par}}
+\newcommand{\refs}{\sect{References}\small\raggedright}
+\newcommand{\refitem}[2]{\par\hangindent=1.8em\makebox[1.8em][l]{[#1]}#2\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The ABC spectral radius at $\sqrt{2}$\par}
+\vspace{3pt}
+badge1729\quad$\cdot$\quad MC-0005
+\end{center}
+\summary{For finite simple connected graphs on at least four vertices, paths have ABC spectral radius below $\sqrt2$. Cycles and exactly four three-armed trees attain equality. A local comparison at a branching vertex proves that all other connected graphs exceed the threshold.}
+
+\sect{1. The corrected classification}
+The atom-bond connectivity matrix $A$ of a graph has entry
+\[
+    w_{uv}=\sqrt{\frac{d_u+d_v-2}{d_ud_v}}
+\]
+on each edge $uv$, and zero elsewhere. Here $d_u$ denotes the degree of $u$. Write $\rho$ for the largest absolute eigenvalue of $A$. Let $T(a,b,c)$ denote three paths of lengths $a,b,c$ joined at one common endpoint and otherwise disjoint.
+
+\begin{theorem}
+For a finite simple connected graph on $n\ge4$ vertices, the following list is exhaustive.
+\begin{center}
+\begin{tabular}{ll}
+\toprule
+Spectral radius & Graphs\\
+\midrule
+$\rho<\sqrt2$ & $P_n$\\
+$\rho=\sqrt2$ & $C_n$, $T(1,1,1)$, $T(1,1,2)$, $T(1,2,2)$, $T(2,2,2)$\\
+$\rho>\sqrt2$ & Every other graph under the hypotheses\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\newcommand{\claw}[3]{%
+\begin{picture}(84,70)
+\linethickness{0.8pt}
+\put(42,32){\line(0,1){32}}
+\put(42,32){\line(-3,-2){33}}
+\put(42,32){\line(3,-2){33}}
+\put(42,32){\circle*{5}}\put(42,64){\circle*{5}}
+\put(9,10){\circle*{5}}\put(75,10){\circle*{5}}
+
+\ifnum#1=2\put(42,48){\circle*{6}}\fi
+\ifnum#2=2\put(25.5,21){\circle*{6}}\fi
+\ifnum#3=2\put(58.5,21){\circle*{6}}\fi
+\end{picture}}
+\begin{center}
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{cccc}
+\claw111&\claw211&\claw221&\claw222\\
+$T(1,1,1)$&$T(1,1,2)$&$T(1,2,2)$&$T(2,2,2)$
+\end{tabular}
+
+{\small The four equality trees, ordered by the number of subdivided edges.}
+\end{center}
+
+Lin, Yan, Fu and Liu proposed the path, cycle and unsubdivided claw as the complete list at or below $\sqrt2$~[1]. The five-vertex tree $T(1,1,2)$ is a known counterexample~[2]. Theorem~1 also accounts for the six- and seven-vertex cases. From eight vertices onward, only paths and cycles meet the cutoff.
+
+\newpage
+\sect{2. A comparison at a branching vertex}
+All edges have positive weight because a connected graph of order at least four has no edge joining two leaves. Thus $A$ is irreducible and nonnegative. By Perron--Frobenius, there is a vector $x>0$ with $Ax=\rho x$ and $\rho>0$.
+
+Assume $\rho\le\sqrt2$ and that some vertex has degree at least three. Among all such vertices choose $v$ minimizing $x_v/\sqrt{d_v}$, and put $d=d_v$.
+\begin{lemma}
+Each neighbor $u$ of $v$ contributes at least $\sqrt2\,x_v/d$ to the eigenvector equation at $v$. Equality requires $d=3$ and $u$ either a leaf or a degree-two vertex whose other neighbor is a leaf.
+\end{lemma}
+
+\lead{Leaf}If $d_u=1$, the equation at $u$ gives
+\[
+ w_{vu}x_u=\frac{w_{vu}^2}{\rho}x_v
+         =\frac{d-1}{d\rho}x_v\ge\frac{\sqrt2}{d}x_v.
+\]
+This is strict when $d>3$.
+
+\lead{Degree two}Write $t$ for the other neighbor of $u$. Both edges at $u$ have weight $1/\sqrt2$, so
+\[
+  2x_u\ge\sqrt2\rho x_u=x_v+x_t,\qquad
+  2x_t\ge\sqrt2\rho x_t\ge x_u .
+\]
+It follows that $x_u\ge 2x_v/3$, whence
+\[
+   w_{vu}x_u\ge\frac{\sqrt2}{3}x_v\ge\frac{\sqrt2}{d}x_v .
+\]
+Equality requires $d=3$ and $2x_t=x_u$. Any further neighbor of $t$ would contribute positively, forcing $\sqrt2\rho x_t>x_u$. Thus $t$ is a leaf.
+
+\lead{Another branching vertex}If $d_u\ge3$, minimality of $x_v/\sqrt d$ gives
+\[
+ w_{vu}x_u\ge
+ \sqrt{\frac{d+d_u-2}{d d_u}}\sqrt{\frac{d_u}{d}}x_v
+ =\frac{\sqrt{d+d_u-2}}{d}x_v
+ >\frac{\sqrt2}{d}x_v .
+\]
+This proves the lemma. Summing at $v$ gives $\rho x_v\ge\sqrt2 x_v$. Hence equality holds throughout. There are exactly three arms, each ending at a leaf after one or two edges. Two arms cannot share a terminal leaf because it has only one neighbor. The arms exhaust all incident edges, so connectedness makes this the entire graph.
+
+\newpage
+\sect{3. Equality and the graphs without branches}
+\lead{The four trees}Give the center value $1$. For each arm the following coordinates solve the equation $Ax=\sqrt2\,x$ away from the center.
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{lccc}
+\toprule
+Arm & First neighbor & Second neighbor & Contribution at center\\
+\midrule
+One edge & $1/\sqrt3$ & --- & $\sqrt{2/3}\cdot1/\sqrt3=\sqrt2/3$\\
+Two edges & $2/3$ & $1/3$ & $(2/3)/\sqrt2=\sqrt2/3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every arm contributes exactly a third of the required sum. The positive vector therefore proves equality for all four trees.
+
+\lead{Maximum degree at most two}Connectedness leaves a path or a cycle. The ABC matrix is the ordinary adjacency matrix divided by $\sqrt2$. On a cycle the constant vector has eigenvalue $\sqrt2$. On a path take
+\[
+        x_j=\sin\frac{j\pi}{n+1}\quad(1\le j\le n),\qquad x_0=x_{n+1}=0.
+\]
+The sine addition formula gives $(x_{j-1}+x_{j+1})/\sqrt2=\sqrt2\cos(\pi/(n+1))x_j$. Positivity on the path gives $\rho=\sqrt2\cos(\pi/(n+1))<\sqrt2$. This completes the classification.
+
+\verification{The theorem \texttt{ABC.classification} in Lean 4.34.1 with Mathlib gives an independent proof by quadratic inequalities. It uses the supremum of the absolute Rayleigh quotient, which equals the spectral radius by the spectral theorem for real symmetric matrices.}
+\refs
+\refitem{1}{W. Lin, Z. Yan, P. Fu and J.-B. Liu, \href{https://arxiv.org/pdf/2008.00689\#page=15}{\emph{Ordering Trees by Their ABC Spectral Radii}}, arXiv:2008.00689, Conjecture 4.1.}
+\refitem{2}{ProbXiv, \href{https://probxiv.com/problems/ordering-trees-by-their-abc-spectral-radii}{five-vertex counterexample to Conjecture 4.1}.}
+\end{document}

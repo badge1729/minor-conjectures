@@ -1,8 +1,8 @@
 # Mizzi’s odd cycles in graphs with a common canonical double cover
 
-[MC-0004](../../README.md#catalog) · [arXiv 2603.27559v4 §7](https://arxiv.org/html/2603.27559v4#S7) · [Written proof](PROOF.md) · [Lean proof](Proof.lean)
+**[Read the paper (PDF)](MC-0004.pdf)** · [Download PDF](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0004-mizzi-odd-cycles/MC-0004.pdf) · [LaTeX](MC-0004.tex) · [Text proof](PROOF.md) · [Lean](Proof.lean)
 
-[Three-page paper (PDF)](Odd-cycles.pdf) · [LaTeX source](Odd-cycles.tex) · [Standalone repository](https://github.com/badge1729/mizzi-odd-cycles/tree/60a1f6f9f1c4acc0cc857ab7c071662973d880fb)
+[MC-0004](../../README.md#catalog) · [arXiv 2603.27559v4 §7](https://arxiv.org/html/2603.27559v4#S7)
 
 The canonical double cover of a graph has two layers of vertices. Each edge joins opposite layers and projects to an edge of the base graph. Different base graphs can have the same cover. Russell Mizzi asked which cycles this forces in the bases.
 
@@ -17,7 +17,7 @@ The second conclusion strengthens the conjecture by giving disjoint cycles. Neit
 
 ## Source versions
 
-The paper and TeX file are preserved from the standalone repository. Their verification instructions refer to the original `Mizzi.lean` on Lean 4.14.0. Here `Proof.lean` uses the collection’s Lean 4.34.1 toolchain, with updated standard-library names and simplification steps.
+The [original note and Lean 4.14.0 proof](https://github.com/badge1729/mizzi-odd-cycles/tree/60a1f6f9f1c4acc0cc857ab7c071662973d880fb) are available in the standalone repository. This edition accompanies `Proof.lean` on Lean 4.34.1.
 
 ## Verification
 

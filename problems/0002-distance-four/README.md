@@ -1,6 +1,8 @@
 # Distance-four greedy avoidance
 
-[MC-0002](../../README.md#catalog) · [OEIS A399049](https://oeis.org/A399049) · [Written proof](PROOF.md) · [Lean proof](Proof.lean)
+**[Read the paper (PDF)](MC-0002.pdf)** · [Download PDF](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0002-distance-four/MC-0002.pdf) · [LaTeX](MC-0002.tex) · [Text proof](PROOF.md) · [Lean](Proof.lean)
+
+[MC-0002](../../README.md#catalog) · [OEIS A399049](https://oeis.org/A399049)
 
 Start at $a_1=1$. At step $n$ choose the least integer above $a_{n-1}$ that is not a sum $a_j+a_{j+4}$ with $1\le j$ and $j+4<n$. The first terms are $1,2,3,4,5,7,8$. The first skip is $6=1+5$.
 

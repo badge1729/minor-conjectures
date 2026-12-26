@@ -1,6 +1,8 @@
 # Friedman’s nine-cell sum-product polyomino
 
-[MC-0001](../../README.md#catalog) · [Math Magic October 2018](https://erich-friedman.github.io/mathmagic/1018.html) · [Written proof](PROOF.md) · [Lean proof](Proof.lean)
+**[Read the paper (PDF)](MC-0001.pdf)** · [Download PDF](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0001-friedman-nine/MC-0001.pdf) · [LaTeX](MC-0001.tex) · [Text proof](PROOF.md) · [Lean](Proof.lean)
+
+[MC-0001](../../README.md#catalog) · [Math Magic October 2018](https://erich-friedman.github.io/mathmagic/1018.html)
 
 Erich Friedman asks which shapes can be filled with distinct positive integers so that every row has the same sum and every column has the same product. For the first nine-cell diagram under *Unknown Cases*, the least row sum is **546** and the least column product is **65,520**. This filling attains both.
 

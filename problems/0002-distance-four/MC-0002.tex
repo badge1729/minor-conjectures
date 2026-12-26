@@ -1,0 +1,123 @@
+% Standalone source. Compile with Tectonic or run pdflatex twice.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Distance-four greedy avoidance},pdfauthor={badge1729},pdfsubject={MC-0002}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.08}
+\raggedbottom
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sect}[1]{\par\addvspace{12pt}{\large\bfseries #1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textit{#1.}\enspace}
+\newcommand{\summary}[1]{\begin{quote}\small\textbf{Abstract.} #1\end{quote}}
+\newcommand{\verification}[1]{\par\medskip{\small\raggedright\textit{\href{https://github.com/badge1729/minor-conjectures/blob/main/problems/0002-distance-four/Proof.lean}{Lean formalization.}}\enspace #1\par}}
+\newcommand{\refs}{\sect{References}\small\raggedright}
+\newcommand{\refitem}[2]{\par\hangindent=1.8em\makebox[1.8em][l]{[#1]}#2\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Distance-four greedy avoidance\par}
+\vspace{3pt}
+badge1729\quad$\cdot$\quad MC-0002
+\end{center}
+\summary{A greedy sequence omits sums of two accepted terms whose indices differ by four. We prove sharp bounds on its discrepancy from linear growth, deduce density $2/3$, and isolate the exceptional index in a residue rule modulo eight.}
+
+\sect{1. The greedy rule}
+Put $a_1=1$. For $n\ge2$, take the least integer above $a_{n-1}$ that is not a sum
+\[
+             a_j+a_{j+4},\qquad 1\le j,\quad j+4<n .
+\]
+Only finitely many values are forbidden at each step, so this determines an infinite increasing sequence. This is OEIS A399049~[1]. For example, $6=1+5$ is the first omitted value. The next is $9=2+7$.
+
+Define the discrepancy $r_n=3n-2a_n$ and the offset
+\[
+             d_n=\left\lfloor\frac{3n-1}{2}\right\rfloor-a_n
+                 =\left\lfloor\frac{r_n-1}{2}\right\rfloor.
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\
+\midrule
+$a_n$ & 1 & 2 & 3 & 4 & 5 & 7 & 8 & 10\\
+$r_n$ & 1 & 2 & 3 & 4 & 5 & 4 & 5 & 4\\
+$d_n$ & 0 & 0 & 1 & 1 & 2 & 1 & 2 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}
+For every $n\ge2$,
+\[
+                    2\le 3n-2a_n\le5.
+\]
+Both endpoints occur. If $N(x)$ counts the accepted terms at most the positive integer $x$, then $2x\le3N(x)\le2x+5$. In particular the sequence has natural density $2/3$.
+\end{theorem}
+
+\lead{Residue refinement}For $n>2$ with $n\bmod8\in\{0,2,6,7\}$, the offset is $1$ except at $n=7$, where it is $2$. Tracking where the extreme discrepancies can occur is also the key to proving the bounds.
+
+\newpage
+\sect{2. The two neighboring gaps}
+Write $b_i=a_i+a_{i+4}$. Both summands increase with $i$, so $b_{i+1}\ge b_i+2$.
+
+\begin{lemma}
+For every $n\ge7$ there is an $i\ge1$ such that
+\[
+      a_n=n+i,\qquad i+5<n,\qquad b_i<a_n<b_{i+1}.
+\]
+\end{lemma}
+\begin{proof}
+At $n=7$ take $i=1$. The inequalities are $6<8<9$. For the induction step, the condition $i+5<n$ ensures that both summands of $b_{i+1}$ are available. If $a_n+1=b_{i+1}$, skip that value. The spacing of the sums then forces $a_{n+1}=a_n+2$ and the new index is $i+1$. Otherwise $a_n+1$ lies strictly between the two sums, so accept it and keep $i$. In both cases the index condition persists.
+\end{proof}
+
+\sect{3. Simultaneous induction}
+Substitute $2a_j=3j-r_j$ into the lemma. The strict inequalities have integer gaps of at least one, so
+\begin{align}
+ r_n &= n-2i, \label{index}\\
+ 14&\le 2r_n+r_i+r_{i+4}, \label{lower}\\
+ 2r_n+r_{i+1}+r_{i+5}&\le16. \label{upper}
+\end{align}
+For instance, $2b_i=6i+12-r_i-r_{i+4}$ and $2a_n=2n+2i$. The gap $2a_n-2b_i\ge2$ gives \eqref{lower}.
+
+All four auxiliary indices are below $n$. We prove the bounds together with the following restrictions on equality for $n\ge2$.
+\begin{align*}
+ r_n=2 &\ \Longrightarrow\ n=2\ \text{or}\ n\equiv4\pmod8,\\
+ r_n=5 &\ \Longrightarrow\ n\ne11\ \text{and}\
+            (n\equiv7\pmod8\ \Longrightarrow\ n=7).
+\end{align*}
+The table verifies the claims through $n=6$. Assume them for the preceding indices and recall that $r_j$ has the parity of $j$. Use $r_1=1$ separately if $i=1$.
+
+\lead{Lower bound}The last two terms in \eqref{lower} are each at most five. Hence $r_n\ge2$. Equality requires $r_i=r_{i+4}=5$, so $i$ is odd. If $i\equiv3\pmod4$, one of $i,i+4$ is $7$ modulo eight and must equal $7$. Then either $i=3$, contradicting $r_3=3$, or $i=7$, contradicting $r_{11}\ne5$. Thus $i\equiv1\pmod4$ and \eqref{index} gives $n=2i+2\equiv4\pmod8$.
+
+\newpage
+\sect{4. The upper bound and its equality cases}
+The values $r_{i+1}$ and $r_{i+5}$ have the same parity. They cannot both be $2$: their indices differ by four, so they cannot both be $4$ modulo eight, and the exceptional index $2$ would be paired with $6$. Thus their sum is at least six. By \eqref{upper},
+\[
+                  2r_n\le16-6=10.
+\]
+
+If $r_n=5$, then $r_{i+1}+r_{i+5}=6$ and $n=2i+5$. Two cases complete the induction.
+\begin{itemize}
+\item If $n=11$, then $i=3$. Since $r_4=4$, we would need $r_8=2$, contrary to the restriction on the lower endpoint.
+\item If $n\equiv7\pmod8$, then $i\equiv1\pmod4$. Both $i+1$ and $i+5$ are $2$ modulo four. Their discrepancies are even and sum to six, so one is $2$. The only possible such index is $2$ itself. Thus $i=1$ and $n=7$.
+\end{itemize}
+This proves both bounds with their equality restrictions. Sharpness follows from $r_2=2$ and $r_5=5$.
+
+\sect{5. Counting and residues}
+Take $n=N(x)$, so $a_n\le x<a_{n+1}$. The upper bound on $r_n$ gives $3n\le2x+5$, also true at $n=1$. The lower bound at $n+1$ gives
+\[
+            2x\le2a_{n+1}-2\le3n-1.
+\]
+Consequently $2/3\le N(x)/x\le2/3+5/(3x)$, proving the density claim.
+
+For $n>2$ in the classes $0,2,6$ modulo eight, parity and the lower endpoint restriction force $r_n=4$. In the class $7$ beyond index seven, the upper endpoint restriction forces $r_n=3$. Both yield $d_n=1$. At index seven the table gives $d_7=2$.
+
+\verification{Lean 4.34.1 checks existence and the counting and discrepancy bounds in \texttt{greedyFour}. The lemma \texttt{correctedResidues} covers the exceptional index.}
+\refs
+\refitem{1}{The On-Line Encyclopedia of Integer Sequences, \href{https://oeis.org/A399049}{A399049}.}
+\end{document}

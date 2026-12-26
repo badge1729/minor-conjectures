@@ -1,6 +1,6 @@
 # Mizzi’s odd cycles in graphs with a common canonical double cover
 
-[Statement and sources](README.md) · [Lean proof](Proof.lean)
+**[Read PDF](MC-0004.pdf)** · [LaTeX](MC-0004.tex) · [Statement and sources](README.md) · [Lean proof](Proof.lean)
 
 ## From the cover to two bijections
 

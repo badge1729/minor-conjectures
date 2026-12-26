@@ -1,6 +1,6 @@
 # Friedman’s nine-cell sum-product polyomino
 
-[Statement and sources](README.md) · [Lean proof](Proof.lean)
+**[Read PDF](MC-0001.pdf)** · [LaTeX](MC-0001.tex) · [Statement and sources](README.md) · [Lean proof](Proof.lean)
 
 ## A family attaining the bounds
 

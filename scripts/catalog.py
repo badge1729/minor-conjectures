@@ -12,6 +12,11 @@ PROBLEMS = ROOT / "problems"
 FIELDS = {"title", "result", "source", "reference", "url", "theorem", "topics", "keywords"}
 ALLOWED = {"propext", "Classical.choice", "Quot.sound"}
 START, END = "<!-- catalog:start -->", "<!-- catalog:end -->"
+RAW = "https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems"
+
+
+def download(slug, code):
+    return f"{RAW}/{slug}/{code}.pdf"
 
 
 def require(ok, message):
@@ -29,9 +34,17 @@ def entries():
         code = "MC-" + match[1]
         require(code not in seen and code != "MC-0000", f"Invalid or duplicate ID: {code}")
         seen.add(code)
-        for name in ("README.md", "PROOF.md", "Proof.lean", "entry.json"):
+        for name in ("README.md", "PROOF.md", "Proof.lean", "entry.json", f"{code}.tex"):
             path = folder / name
             require(path.is_file() and path.read_text("utf-8").strip(), f"Missing or empty: {path}")
+        pdf = folder / f"{code}.pdf"
+        require(pdf.is_file(), f"Missing paper: {pdf}")
+        data = pdf.read_bytes()
+        require(data.startswith(b"%PDF-") and data.rstrip().endswith(b"%%EOF"),
+                f"Invalid or truncated PDF: {pdf}")
+        page = (folder / "README.md").read_text("utf-8")
+        for link in (pdf.name, f"{code}.tex", download(folder.name, code)):
+            require(f"]({link})" in page, f"{code}: missing entry link to {link}")
         item = json.loads((folder / "entry.json").read_text("utf-8"))
         require(isinstance(item, dict) and set(item) == FIELDS, f"{code}: check entry.json fields")
         for field, value in item.items():
@@ -53,13 +66,18 @@ def render(items):
     if not items:
         empty = "_No results have been added yet._"
         return empty, empty
-    rows = ["| ID | Problem and result | Topics and keywords | Source |",
+    rows = ["| Paper | Problem and result | Topics and keywords | Source |",
             "| --- | --- | --- | --- |"]
     grouped = []
     for e in sorted(items, key=lambda e: e["title"].casefold()):
         terms = ", ".join(e["topics"] + e["keywords"])
-        rows.append(f"| {e['code']} | [{e['title']}](problems/{e['slug']}/)<br>{e['result']} "
-                    f"| {terms} | [{e['source']} · {e['reference']}](<{e['url']}>) |")
+        code, slug = e["code"], e["slug"]
+        path = f"problems/{slug}"
+        rows.append(f"| **[{code}.pdf]({path}/{code}.pdf)**<br>"
+                    f"[Download]({download(slug, code)}) | "
+                    f"[{e['title']}]({path}/)<br>{e['result']}<br>"
+                    f"[LaTeX]({path}/{code}.tex) · [Lean]({path}/Proof.lean) | "
+                    f"{terms} | [{e['source']} · {e['reference']}](<{e['url']}>) |")
     for field, heading in (("topics", "By topic"), ("source", "By source")):
         groups = {}
         for e in items:
@@ -69,9 +87,11 @@ def render(items):
         for label in sorted(groups, key=str.casefold):
             links = []
             for e in groups[label]:
-                slug = e["slug"]
-                links.append(f"- {e['code']} · [{e['title']}]({slug}/) · {e['reference']} · "
-                             f"[Proof]({slug}/PROOF.md) · [Lean]({slug}/Proof.lean)")
+                code, slug = e["code"], e["slug"]
+                links.append(f"- **[{code}.pdf]({slug}/{code}.pdf)** · [{e['title']}]({slug}/) · "
+                             f"[Download]({download(slug, code)}) · [LaTeX]({slug}/{code}.tex) · "
+                             f"[Proof]({slug}/PROOF.md) · [Lean]({slug}/Proof.lean) · "
+                             f"[{e['reference']}](<{e['url']}>)")
             grouped.append(f"### {label}\n\n" + "\n".join(links))
     return "\n".join(rows), "\n\n".join(grouped)
 

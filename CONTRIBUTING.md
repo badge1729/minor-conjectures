@@ -5,8 +5,8 @@
 ## Adding a result
 
 1. Pick the next unused number, starting at `0001`. Create `problems/0001-short-name/` using lowercase words separated by hyphens. The folder supplies the permanent ID `MC-0001`. Keep IDs stable when titles change.
-2. Add the four files below. Use the same source and topic spelling as the [index](problems/README.md) where possible.
-3. Run `python scripts/catalog.py build`, then `python scripts/catalog.py check`. Commit the entry and both updated indexes together. Edit metadata in the entry, since the generated catalog sections are replaced on each build.
+2. Add the files below. Use the same source and topic spelling as the [index](problems/README.md) where possible.
+3. Run `python scripts/catalog.py build`, `python scripts/catalog.py check` and `python scripts/check_papers.py`. Commit the entry and both updated indexes together. Edit metadata in the entry, since the generated catalog sections are replaced on each build.
 
 ### `entry.json`
 
@@ -27,7 +27,13 @@ Copy this template and replace every value. The source is the publication, site 
 
 ### `README.md`
 
-Start with the title. State the original question and link to the primary source. Give the precise result, including hypotheses, exceptions and any unresolved cases. Explain what was known and credit earlier work. Link to [the written proof](#proofmd) and [the Lean file](#prooflean) using relative links in the entry.
+Put the paper, direct download, LaTeX, text proof and Lean links immediately below the title. Follow [MC-0001](problems/0001-friedman-nine/) and substitute the new ID and folder name. State the original question and link to the primary source. Give the precise result, including hypotheses, exceptions and any unresolved cases. Explain what was known and credit earlier work.
+
+### Paper and LaTeX source
+
+Provide a standalone `MC-0001.tex` and its compiled `MC-0001.pdf`, substituting the entry ID. Follow the [paper template](problems/0001-friedman-nine/MC-0001.tex). Keep the title, author and ID on the first page, use the ID as the PDF subject and link the formalization to the entry’s `Proof.lean`. State the theorem and give a complete proof with references. Include figures only where they help explain the argument.
+
+In the entry folder, run `tectonic MC-0001.tex` or run `pdflatex MC-0001.tex` twice. Inspect every page and check the log for missing symbols, overflow and unresolved references. When updating MC-0004, also copy `MC-0004.pdf` to `Odd-cycles.pdf` to preserve existing links. The old TeX filename loads the current source.
 
 ### `PROOF.md`
 
@@ -41,13 +47,17 @@ When a result needs a library, isolate its Lake project in the entry folder. Com
 
 ## Verification
 
-Install [Python 3.10 or later](https://www.python.org/downloads/) and [elan](https://github.com/leanprover/elan). Run the commands from the repository root. No Python packages are needed. For a full check, first [fetch the Mathlib cache](problems/0005-abc-spectral-radius/#verification) for MC-0005 to avoid compiling its dependencies from source.
+Install [Python 3.10 or later](https://www.python.org/downloads/) and [elan](https://github.com/leanprover/elan). Run the commands from the repository root. The catalog script uses only the standard library. For a full check, first [fetch the Mathlib cache](problems/0005-abc-spectral-radius/#verification) for MC-0005 to avoid compiling its dependencies from source.
+
+The PDF checks require Poppler’s `pdftoppm` and `python -m pip install "pypdf>=6,<7"`. The optional download check uses `curl` and compares against the current `main` branch. Run it after publishing. CI checks the committed files and builds each paper from source in a temporary directory.
 
 | Command | Purpose |
 | --- | --- |
 | `python scripts/catalog.py build` | Rebuild the catalog and grouped index from entry metadata. |
 | `python scripts/catalog.py check` | Check the index, required files, toolchain and all proof files. |
 | `python scripts/catalog.py check --core-only` | Check the indexes and standalone proofs, skipping Lake projects. |
+| `python scripts/check_papers.py` | Parse each PDF, check its ID and Lean link, render every page and verify the odd-cycles copy. |
+| `python scripts/check_papers.py --remote` | Also compare each published download with the local PDF byte for byte. |
 | `python scripts/catalog.py search "terms"` | Match all terms across the metadata, ignoring case. |
 | `lean problems/0001-short-name/Proof.lean` | Check one file after substituting its actual folder name. |
 
