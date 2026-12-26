@@ -12,6 +12,7 @@ A collection of small, self-contained mathematical problems resolved in Lean 4. 
 | MC-0003 | [A329369 with one missing binary digit](problems/0003-missing-binary-digit/)<br>The proposed closed form holds over the full stated range and admits a division-free evaluation. | Integer sequences, Enumerative combinatorics, Stirling numbers, finite differences, A007814 | [MathOverflow · #434911](<https://mathoverflow.net/questions/434911/closed-form-for-a2m2n-2p-1>) |
 | MC-0002 | [Distance-four greedy avoidance](problems/0002-distance-four/)<br>Sharp discrepancy bounds give density 2/3. Index 7 is the sole exception in four residue classes. | Integer sequences, Additive combinatorics, forbidden sums, density, modulo 8 | [OEIS · A399049](<https://oeis.org/A399049>) |
 | MC-0001 | [Friedman’s nine-cell sum-product polyomino](problems/0001-friedman-nine/)<br>One filling attains both global minima, 546 and 65,520. Infinitely many fillings exist. | Diophantine equations, Recreational mathematics, row sums, column products, Sicherman | [Math Magic · October 2018](<https://erich-friedman.github.io/mathmagic/1018.html>) |
+| MC-0004 | [Mizzi’s odd cycles in graphs with a common canonical double cover](problems/0004-mizzi-odd-cycles/)<br>Two nonisomorphic bases force cycles of lengths k and 2k for odd k. An asymmetric unstable graph contains both vertex-disjointly. | Graph theory, TF-cousins, graph stability, vertex-disjoint cycles | [arXiv · 2603.27559v4 §7](<https://arxiv.org/html/2603.27559v4#S7>) |
 <!-- catalog:end -->
 
 ## Finding a result

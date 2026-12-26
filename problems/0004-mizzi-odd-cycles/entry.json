@@ -1,0 +1,16 @@
+{
+  "title": "Mizzi’s odd cycles in graphs with a common canonical double cover",
+  "result": "Two nonisomorphic bases force cycles of lengths k and 2k for odd k. An asymmetric unstable graph contains both vertex-disjointly.",
+  "topics": [
+    "Graph theory"
+  ],
+  "keywords": [
+    "TF-cousins",
+    "graph stability",
+    "vertex-disjoint cycles"
+  ],
+  "source": "arXiv",
+  "reference": "2603.27559v4 §7",
+  "url": "https://arxiv.org/html/2603.27559v4#S7",
+  "theorem": "Mizzi.common_double_cover"
+}
