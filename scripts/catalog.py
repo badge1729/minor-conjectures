@@ -15,6 +15,10 @@ START, END = "<!-- catalog:start -->", "<!-- catalog:end -->"
 RAW = "https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems"
 
 
+def reader(slug, code):
+    return f"https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/{slug}/{code}.pdf"
+
+
 def download(slug, code):
     return f"{RAW}/{slug}/{code}.pdf"
 
@@ -43,8 +47,10 @@ def entries():
         require(data.startswith(b"%PDF-") and data.rstrip().endswith(b"%%EOF"),
                 f"Invalid or truncated PDF: {pdf}")
         page = (folder / "README.md").read_text("utf-8")
-        for link in (pdf.name, f"{code}.tex", download(folder.name, code)):
+        for link in (reader(folder.name, code), f"{code}.tex", download(folder.name, code)):
             require(f"]({link})" in page, f"{code}: missing entry link to {link}")
+        proof = (folder / "PROOF.md").read_text("utf-8")
+        require(f"]({reader(folder.name, code)})" in proof, f"{code}: missing paper in text proof")
         item = json.loads((folder / "entry.json").read_text("utf-8"))
         require(isinstance(item, dict) and set(item) == FIELDS, f"{code}: check entry.json fields")
         for field, value in item.items():
@@ -69,14 +75,15 @@ def render(items):
     rows = ["| Paper | Problem and result | Topics and keywords | Source |",
             "| --- | --- | --- | --- |"]
     grouped = []
-    for e in sorted(items, key=lambda e: e["title"].casefold()):
+    items = sorted(items, key=lambda e: e["code"])
+    for e in items:
         terms = ", ".join(e["topics"] + e["keywords"])
         code, slug = e["code"], e["slug"]
         path = f"problems/{slug}"
-        rows.append(f"| **[{code}.pdf]({path}/{code}.pdf)**<br>"
+        rows.append(f"| **[{code}.pdf]({reader(slug, code)})**<br>"
                     f"[Download]({download(slug, code)}) | "
                     f"[{e['title']}]({path}/)<br>{e['result']}<br>"
-                    f"[LaTeX]({path}/{code}.tex) · [Lean]({path}/Proof.lean) | "
+                    f"[Text proof]({path}/PROOF.md) · [LaTeX]({path}/{code}.tex) · [Lean]({path}/Proof.lean) | "
                     f"{terms} | [{e['source']} · {e['reference']}](<{e['url']}>) |")
     for field, heading in (("topics", "By topic"), ("source", "By source")):
         groups = {}
@@ -88,7 +95,7 @@ def render(items):
             links = []
             for e in groups[label]:
                 code, slug = e["code"], e["slug"]
-                links.append(f"- **[{code}.pdf]({slug}/{code}.pdf)** · [{e['title']}]({slug}/) · "
+                links.append(f"- **[{code}.pdf]({reader(slug, code)})** · [{e['title']}]({slug}/) · "
                              f"[Download]({download(slug, code)}) · [LaTeX]({slug}/{code}.tex) · "
                              f"[Proof]({slug}/PROOF.md) · [Lean]({slug}/Proof.lean) · "
                              f"[{e['reference']}](<{e['url']}>)")

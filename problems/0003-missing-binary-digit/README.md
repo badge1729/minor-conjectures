@@ -1,6 +1,6 @@
 # A329369 with one missing binary digit
 
-**[Read the paper (PDF)](MC-0003.pdf)** · [Download PDF](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0003-missing-binary-digit/MC-0003.pdf) · [LaTeX](MC-0003.tex) · [Text proof](PROOF.md) · [Lean](Proof.lean)
+**[Read the paper (PDF)](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0003-missing-binary-digit/MC-0003.pdf)** · [Download PDF](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0003-missing-binary-digit/MC-0003.pdf) · [LaTeX](MC-0003.tex) · [Text proof](PROOF.md) · [Lean](Proof.lean)
 
 [MC-0003](../../README.md#catalog) · [MathOverflow #434911](https://mathoverflow.net/questions/434911/closed-form-for-a2m2n-2p-1)
 

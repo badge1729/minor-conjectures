@@ -49,7 +49,7 @@ When a result needs a library, isolate its Lake project in the entry folder. Com
 
 Install [Python 3.10 or later](https://www.python.org/downloads/) and [elan](https://github.com/leanprover/elan). Run the commands from the repository root. The catalog script uses only the standard library. For a full check, first [fetch the Mathlib cache](problems/0005-abc-spectral-radius/#verification) for MC-0005 to avoid compiling its dependencies from source.
 
-The PDF checks require Poppler’s `pdftoppm` and `python -m pip install "pypdf>=6,<7"`. The optional download check uses `curl` and compares against the current `main` branch. Run it after publishing. CI checks the committed files and builds each paper from source in a temporary directory.
+The PDF checks require Poppler’s `pdftoppm` and `python -m pip install "pypdf>=6,<7"`. The live check uses `curl` after a push to `main`. It verifies that jsDelivr serves the paper as `application/pdf` and that both jsDelivr and GitHub deliver the committed bytes. If a new version is still cached, rerun the check after the cache refreshes. CI checks the committed files and builds each paper from source in a temporary directory.
 
 | Command | Purpose |
 | --- | --- |
@@ -57,7 +57,7 @@ The PDF checks require Poppler’s `pdftoppm` and `python -m pip install "pypdf>
 | `python scripts/catalog.py check` | Check the index, required files, toolchain and all proof files. |
 | `python scripts/catalog.py check --core-only` | Check the indexes and standalone proofs, skipping Lake projects. |
 | `python scripts/check_papers.py` | Parse each PDF, check its ID and Lean link, render every page and verify the odd-cycles copy. |
-| `python scripts/check_papers.py --remote` | Also compare each published download with the local PDF byte for byte. |
+| `python scripts/check_papers.py --remote` | Check the browser PDF content type and compare both public copies with the local PDF. |
 | `python scripts/catalog.py search "terms"` | Match all terms across the metadata, ignoring case. |
 | `lean problems/0001-short-name/Proof.lean` | Check one file after substituting its actual folder name. |
 

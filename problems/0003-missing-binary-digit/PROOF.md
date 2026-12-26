@@ -1,6 +1,6 @@
 # A329369 with one missing binary digit
 
-**[Read PDF](MC-0003.pdf)** · [LaTeX](MC-0003.tex) · [Statement and sources](README.md) · [Lean proof](Proof.lean)
+**[Read PDF](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0003-missing-binary-digit/MC-0003.pdf)** · [LaTeX](MC-0003.tex) · [Statement and sources](README.md) · [Lean proof](Proof.lean)
 
 ## Reading one binary digit
 

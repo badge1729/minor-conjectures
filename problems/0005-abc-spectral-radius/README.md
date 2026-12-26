@@ -1,6 +1,6 @@
 # ABC spectral radius at √2
 
-**[Read the paper (PDF)](MC-0005.pdf)** · [Download PDF](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0005-abc-spectral-radius/MC-0005.pdf) · [LaTeX](MC-0005.tex) · [Text proof](PROOF.md) · [Lean](Proof.lean)
+**[Read the paper (PDF)](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0005-abc-spectral-radius/MC-0005.pdf)** · [Download PDF](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0005-abc-spectral-radius/MC-0005.pdf) · [LaTeX](MC-0005.tex) · [Text proof](PROOF.md) · [Lean](Proof.lean)
 
 [MC-0005](../../README.md#catalog) · [Lin et al., Conjecture 4.1](https://arxiv.org/pdf/2008.00689#page=15) · [Verification](#verification)
 

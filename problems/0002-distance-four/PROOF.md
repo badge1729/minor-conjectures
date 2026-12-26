@@ -1,6 +1,6 @@
 # Distance-four greedy avoidance
 
-**[Read PDF](MC-0002.pdf)** · [LaTeX](MC-0002.tex) · [Statement and sources](README.md) · [Lean proof](Proof.lean)
+**[Read PDF](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0002-distance-four/MC-0002.pdf)** · [LaTeX](MC-0002.tex) · [Statement and sources](README.md) · [Lean proof](Proof.lean)
 
 ## The two neighboring gaps
 

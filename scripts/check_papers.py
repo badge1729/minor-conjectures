@@ -2,11 +2,12 @@
 import argparse
 import subprocess
 import tempfile
+import time
 from pathlib import Path
 
 from pypdf import PdfReader
 
-from catalog import PROBLEMS, download, entries, require
+from catalog import PROBLEMS, download, entries, reader, require
 
 
 def inspect(pdf, code, slug):
@@ -42,9 +43,30 @@ def inspect(pdf, code, slug):
     return len(reader.pages)
 
 
+def verify_url(url, expected, inline=False):
+    # Retry temporary CDN failures, including a stale copy immediately after a push.
+    for delay in (0, 2, 5, 10, 20):
+        time.sleep(delay)
+        result = subprocess.run(
+            ["curl", "-fsSL", "--max-time", "25", "-w", "\\n%{content_type}", url],
+            capture_output=True,
+        )
+        data, _, mime = result.stdout.rpartition(b"\n")
+        if result.returncode:
+            error = result.stderr.decode(errors="replace").strip()
+        elif data != expected:
+            error = "published bytes differ"
+        elif inline and mime.split(b";")[0] != b"application/pdf":
+            error = f"unexpected content type {mime!r}"
+        else:
+            print(f"Verified {url}")
+            return
+    raise ValueError(f"{url}: {error}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--remote", action="store_true", help="Also compare downloads from main")
+    parser.add_argument("--remote", action="store_true", help="Check both public PDF routes against main")
     args = parser.parse_args()
     for entry in entries():
         code, slug = entry["code"], entry["slug"]
@@ -56,12 +78,10 @@ def main():
             require(legacy.read_bytes() == pdf.read_bytes(), f"Refresh {legacy}")
             names.append(legacy.name)
         if args.remote:
+            verify_url(reader(slug, code), pdf.read_bytes(), inline=True)
             for name in names:
                 url = download(slug, code).rsplit("/", 1)[0] + "/" + name
-                data = subprocess.check_output(["curl", "-fsSL", "--max-time", "45",
-                                                "--retry", "2", url])
-                require(data == pdf.read_bytes(), f"Download differs from local PDF: {url}")
-                print(f"Verified download: {name}")
+                verify_url(url, pdf.read_bytes())
         print(f"{code}: parsed and rendered {count} pages")
 
 

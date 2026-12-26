@@ -1,6 +1,6 @@
 # Distance-four greedy avoidance
 
-**[Read the paper (PDF)](MC-0002.pdf)** · [Download PDF](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0002-distance-four/MC-0002.pdf) · [LaTeX](MC-0002.tex) · [Text proof](PROOF.md) · [Lean](Proof.lean)
+**[Read the paper (PDF)](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0002-distance-four/MC-0002.pdf)** · [Download PDF](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0002-distance-four/MC-0002.pdf) · [LaTeX](MC-0002.tex) · [Text proof](PROOF.md) · [Lean](Proof.lean)
 
 [MC-0002](../../README.md#catalog) · [OEIS A399049](https://oeis.org/A399049)
 

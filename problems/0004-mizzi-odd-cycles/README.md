@@ -1,6 +1,6 @@
 # Mizzi’s odd cycles in graphs with a common canonical double cover
 
-**[Read the paper (PDF)](MC-0004.pdf)** · [Download PDF](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0004-mizzi-odd-cycles/MC-0004.pdf) · [LaTeX](MC-0004.tex) · [Text proof](PROOF.md) · [Lean](Proof.lean)
+**[Read the paper (PDF)](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0004-mizzi-odd-cycles/MC-0004.pdf)** · [Download PDF](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0004-mizzi-odd-cycles/MC-0004.pdf) · [LaTeX](MC-0004.tex) · [Text proof](PROOF.md) · [Lean](Proof.lean)
 
 [MC-0004](../../README.md#catalog) · [arXiv 2603.27559v4 §7](https://arxiv.org/html/2603.27559v4#S7)
 

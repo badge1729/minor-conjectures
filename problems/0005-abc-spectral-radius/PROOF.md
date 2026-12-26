@@ -1,6 +1,6 @@
 # Why the threshold is √2
 
-**[Read PDF](MC-0005.pdf)** · [LaTeX](MC-0005.tex) · [Statement and sources](README.md) · [Lean classification](Proof.lean)
+**[Read PDF](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0005-abc-spectral-radius/MC-0005.pdf)** · [LaTeX](MC-0005.tex) · [Statement and sources](README.md) · [Lean classification](Proof.lean)
 
 We give a short eigenvector argument, followed by a guide to the independent quadratic-form proof in Lean. All graphs in the argument are finite, simple and connected with at least four vertices. Let $A$ be the ABC matrix, write $w_{uv}$ for its entry on an edge, and put $\rho=\rho_{\mathrm{ABC}}(G)$.
 

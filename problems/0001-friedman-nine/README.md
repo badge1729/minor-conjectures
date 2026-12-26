@@ -1,6 +1,6 @@
 # Friedman’s nine-cell sum-product polyomino
 
-**[Read the paper (PDF)](MC-0001.pdf)** · [Download PDF](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0001-friedman-nine/MC-0001.pdf) · [LaTeX](MC-0001.tex) · [Text proof](PROOF.md) · [Lean](Proof.lean)
+**[Read the paper (PDF)](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0001-friedman-nine/MC-0001.pdf)** · [Download PDF](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0001-friedman-nine/MC-0001.pdf) · [LaTeX](MC-0001.tex) · [Text proof](PROOF.md) · [Lean](Proof.lean)
 
 [MC-0001](../../README.md#catalog) · [Math Magic October 2018](https://erich-friedman.github.io/mathmagic/1018.html)
 
