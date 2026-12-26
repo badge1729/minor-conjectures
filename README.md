@@ -7,7 +7,11 @@ A collection of small, self-contained mathematical problems resolved in Lean 4. 
 ## Catalog
 
 <!-- catalog:start -->
-_No results have been added yet._
+| ID | Problem and result | Topics and keywords | Source |
+| --- | --- | --- | --- |
+| MC-0003 | [A329369 with one missing binary digit](problems/0003-missing-binary-digit/)<br>The proposed closed form holds over the full stated range and admits a division-free evaluation. | Integer sequences, Enumerative combinatorics, Stirling numbers, finite differences, A007814 | [MathOverflow · #434911](<https://mathoverflow.net/questions/434911/closed-form-for-a2m2n-2p-1>) |
+| MC-0002 | [Distance-four greedy avoidance](problems/0002-distance-four/)<br>Sharp discrepancy bounds give density 2/3. Index 7 is the sole exception in four residue classes. | Integer sequences, Additive combinatorics, forbidden sums, density, modulo 8 | [OEIS · A399049](<https://oeis.org/A399049>) |
+| MC-0001 | [Friedman’s nine-cell sum-product polyomino](problems/0001-friedman-nine/)<br>One filling attains both global minima, 546 and 65,520. Infinitely many fillings exist. | Diophantine equations, Recreational mathematics, row sums, column products, Sicherman | [Math Magic · October 2018](<https://erich-friedman.github.io/mathmagic/1018.html>) |
 <!-- catalog:end -->
 
 ## Finding a result

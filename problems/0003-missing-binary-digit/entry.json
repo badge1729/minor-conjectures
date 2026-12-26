@@ -1,0 +1,17 @@
+{
+  "title": "A329369 with one missing binary digit",
+  "result": "The proposed closed form holds over the full stated range and admits a division-free evaluation.",
+  "topics": [
+    "Integer sequences",
+    "Enumerative combinatorics"
+  ],
+  "keywords": [
+    "Stirling numbers",
+    "finite differences",
+    "A007814"
+  ],
+  "source": "MathOverflow",
+  "reference": "#434911",
+  "url": "https://mathoverflow.net/questions/434911/closed-form-for-a2m2n-2p-1",
+  "theorem": "MissingDigit.mo434911"
+}

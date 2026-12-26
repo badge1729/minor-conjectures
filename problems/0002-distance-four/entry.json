@@ -1,0 +1,17 @@
+{
+  "title": "Distance-four greedy avoidance",
+  "result": "Sharp discrepancy bounds give density 2/3. Index 7 is the sole exception in four residue classes.",
+  "topics": [
+    "Integer sequences",
+    "Additive combinatorics"
+  ],
+  "keywords": [
+    "forbidden sums",
+    "density",
+    "modulo 8"
+  ],
+  "source": "OEIS",
+  "reference": "A399049",
+  "url": "https://oeis.org/A399049",
+  "theorem": "greedyFour"
+}

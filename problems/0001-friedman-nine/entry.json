@@ -1,0 +1,17 @@
+{
+  "title": "Friedman’s nine-cell sum-product polyomino",
+  "result": "One filling attains both global minima, 546 and 65,520. Infinitely many fillings exist.",
+  "topics": [
+    "Diophantine equations",
+    "Recreational mathematics"
+  ],
+  "keywords": [
+    "row sums",
+    "column products",
+    "Sicherman"
+  ],
+  "source": "Math Magic",
+  "reference": "October 2018",
+  "url": "https://erich-friedman.github.io/mathmagic/1018.html",
+  "theorem": "friedmanNine"
+}
