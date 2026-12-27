@@ -52,7 +52,13 @@ def entries():
         proof = (folder / "PROOF.md").read_text("utf-8")
         require(f"]({reader(folder.name, code)})" in proof, f"{code}: missing paper in text proof")
         item = json.loads((folder / "entry.json").read_text("utf-8"))
-        require(isinstance(item, dict) and set(item) == FIELDS, f"{code}: check entry.json fields")
+        require(isinstance(item, dict) and set(item) - {"related"} == FIELDS, f"{code}: check entry.json fields")
+        related = item.pop("related", {})
+        require(isinstance(related, dict), f"{code}: related must map references to URLs")
+        for label, link in related.items():
+            require(label.strip() and not re.search(r"[\r\n|\[\]]", label)
+                    and isinstance(link, str) and link.startswith("https://") and urlsplit(link).netloc
+                    and not re.search(r"[\s<>|]", link), f"{code}: invalid related reference")
         for field, value in item.items():
             if field in ("topics", "keywords"):
                 require(isinstance(value, list) and value, f"{code}: supply a list for {field}")
@@ -65,7 +71,14 @@ def entries():
         require(url.scheme in ("http", "https") and url.netloc, f"{code}: invalid source URL")
         require(re.fullmatch(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*", item["theorem"]),
                 f"{code}: invalid theorem name")
-        yield dict(item, code=code, slug=folder.name)
+        yield dict(item, code=code, slug=folder.name, related=related)
+
+
+def references(e, include_source=False):
+    prefix = e["source"] + " · " if include_source else ""
+    links = [f"[{prefix}{e['reference']}](<{e['url']}>)"]
+    links.extend(f"[{label}](<{url}>)" for label, url in e["related"].items())
+    return " · ".join(links)
 
 
 def render(items):
@@ -84,7 +97,7 @@ def render(items):
                     f"[Download]({download(slug, code)}) | "
                     f"[{e['title']}]({path}/)<br>{e['result']}<br>"
                     f"[Text proof]({path}/PROOF.md) · [LaTeX]({path}/{code}.tex) · [Lean]({path}/Proof.lean) | "
-                    f"{terms} | [{e['source']} · {e['reference']}](<{e['url']}>) |")
+                    f"{terms} | {references(e, True)} |")
     for field, heading in (("topics", "By topic"), ("source", "By source")):
         groups = {}
         for e in items:
@@ -98,7 +111,7 @@ def render(items):
                 links.append(f"- **[{code}.pdf]({reader(slug, code)})** · [{e['title']}]({slug}/) · "
                              f"[Download]({download(slug, code)}) · [LaTeX]({slug}/{code}.tex) · "
                              f"[Proof]({slug}/PROOF.md) · [Lean]({slug}/Proof.lean) · "
-                             f"[{e['reference']}](<{e['url']}>)")
+                             f"{references(e)}")
             grouped.append(f"### {label}\n\n" + "\n".join(links))
     return "\n".join(rows), "\n\n".join(grouped)
 
@@ -141,7 +154,8 @@ def main():
         for e in items:
             text = " ".join(str(v) for v in e.values()).casefold()
             if all(term in text for term in terms):
-                print(f"{e['code']}  {e['title']}  ·  {e['reference']}  ·  problems/{e['slug']}/")
+                labels = ", ".join([e["reference"], *e["related"]])
+                print(f"{e['code']}  {e['title']}  ·  {labels}  ·  problems/{e['slug']}/")
                 matches += 1
         print(f"Matches: {matches}")
         return

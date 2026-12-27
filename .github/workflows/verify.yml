@@ -55,3 +55,5 @@ jobs:
       - run: python scripts/catalog.py check
       - name: Compare the ABC spectrum and certificate through order six
         run: node problems/0005-abc-spectral-radius/Check.mjs
+      - name: Check both Rogers-Ramanujan quotients through degree 10000
+        run: node problems/0006-rogers-ramanujan-signs/Check.mjs

@@ -1,0 +1,130 @@
+% Standalone source. Compile with Tectonic or run pdflatex twice.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Sign patterns in two Rogers-Ramanujan quotients},pdfauthor={badge1729},pdfsubject={MC-0006}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.08}
+\raggedbottom
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sect}[1]{\par\addvspace{12pt}{\large\bfseries #1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textit{#1.}\enspace}
+\newcommand{\summary}[1]{\begin{quote}\small\textbf{Abstract.} #1\end{quote}}
+\newcommand{\verification}[1]{\par\medskip{\small\raggedright\textit{\href{https://github.com/badge1729/minor-conjectures/blob/main/problems/0006-rogers-ramanujan-signs/Proof.lean}{Lean formalization.}}\enspace #1\par}}
+\newcommand{\refs}{\sect{References}\small\raggedright}
+\newcommand{\refitem}[2]{\par\hangindent=1.8em\makebox[1.8em][l]{[#1]}#2\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Sign patterns in two\\Rogers--Ramanujan quotients\par}
+\vspace{3pt}
+badge1729\quad$\cdot$\quad MC-0006
+\end{center}
+
+\summary{Two Rogers--Ramanujan quotients have alternating coefficients, with exactly two zeros between them. We identify the sign-corrected coefficients with counts of restricted partitions. A small set of allowed parts then determines the entire zero set.}
+
+\sect{1. Two sign patterns}
+For $r=1,2$, let $S_r$ be the set of positive integers congruent to $r$ or $-r$ modulo $5$. The Rogers--Ramanujan functions are
+\[
+ G(x)=\prod_{k\in S_1}\frac{1}{1-x^k},\qquad
+ H(x)=\prod_{k\in S_2}\frac{1}{1-x^k}.
+\]
+Put $D(x)=\prod_{k\ge1}(1+x^k)$ and define integer coefficients by
+\[
+ F_1(x)=\frac{G(x)}{D(x)}=\sum_{n\ge0}a_n x^n,\qquad
+ F_2(x)=\frac{H(x)}{D(x)}=\sum_{n\ge0}b_n x^n.
+\]
+Karan Sharma recorded the following patterns through degree $10\,000$ in OEIS A403837 and A403838~[1,2]. The first few terms illustrate the difference between the two series.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{c*{10}{r}}
+\toprule
+$n$ &0&1&2&3&4&5&6&7&8&9\\
+\midrule
+$a_n$ &1&0&0&$-1$&1&$-1$&1&$-2$&2&$-2$\\
+$b_n$ &1&$-1$&1&$-1$&1&$-2$&2&$-2$&3&$-4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}
+For every integer $n\ge0$,
+\[
+ (-1)^n a_n\ge0,\qquad (-1)^n b_n>0.
+\]
+Moreover, $a_n=0$ if and only if $n=1$ or $n=2$.
+\end{theorem}
+
+The two entries also give product formulas modulo $10$. We derive them from the quotients to explain why replacing $x$ by $-x$ turns both series into partition generating functions.
+
+\newpage
+\sect{2. Cancellation and a partition interpretation}
+Work in $\mathbb Z[[x]]$. Every factor has constant term one, and a factor $1\pm x^k$ or its inverse has no effect below degree $k$. Thus to check a coefficient of degree $n$ we may carry out all products and cancellations modulo $x^{n+1}$.
+
+The identity $(1-x^k)(1+x^k)=1-x^{2k}$ gives
+\[
+ \frac1{D(x)}=\frac{\prod_{k\ge1}(1-x^k)}{\prod_{k\ge1}(1-x^{2k})}
+              =\prod_{\substack{k\ge1\\ k\ \mathrm{odd}}}(1-x^k).
+\]
+In $F_r(x)$ the factors for odd $k\in S_r$ cancel. This leaves odd exponents in the numerator and even exponents in the denominator. Substitution gives
+\[
+ F_r(-x)=
+ \prod_{\substack{k\ \mathrm{odd}\\k\notin S_r\\k\ge1}}(1+x^k)
+ \prod_{\substack{k\ \mathrm{even}\\k\in S_r}}\frac1{1-x^k}.
+\]
+Each odd part can occur once or not at all. Each even part can occur with arbitrary multiplicity, since its factor expands as $1+x^k+x^{2k}+\cdots$. Combining parity with the definition of $S_r$ gives the allowed residues modulo $10$.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lcc}
+\toprule
+Series & Distinct odd parts & Repeatable even parts\\
+\midrule
+$F_1(-x)$ & $3,5,7$ & $4,6$\\
+$F_2(-x)$ & $1,5,9$ & $2,8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Choosing one term from each factor is equivalent to choosing the multiplicity of each allowed part. The coefficient of $x^n$ counts exactly the choices whose parts sum to $n$. These coefficients are $(-1)^na_n$ and $(-1)^nb_n$, so both are nonnegative.
+
+\lead{Example}For $n=7$ the first row gives $7$ and $3+4$. The second gives $5+2$ and $1+2+2+2$. Thus $a_7=b_7=-2$, though the underlying partitions are different.
+
+\newpage
+\sect{3. Determining the zero sets}
+A sign-corrected coefficient is positive precisely when at least one allowed partition exists. Both constant terms are one, corresponding to the empty partition.
+
+\lead{The second quotient}Write $n=2q+s$ with $s\in\{0,1\}$. Take $q$ copies of $2$ and $s$ copies of $1$. This is an allowed partition for the second row, so $(-1)^nb_n>0$ for all $n$.
+
+\lead{The first quotient}The smallest allowed part is $3$, which rules out $1$ and $2$. The following six partitions supply one starting value in every residue class modulo $6$.
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{lcccccc}
+\toprule
+Size & $3$ & $4$ & $5$ & $6$ & $7$ & $8$\\
+\midrule
+Partition & $3$ & $4$ & $5$ & $6$ & $3+4$ & $4+4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For any $n\ge3$, divide $n-3$ by $6$ to write $n=6q+t$ with $3\le t\le8$. Append $q$ copies of $6$ to the partition of $t$. The part $6$ is repeatable, so this works even when $t=6$. This proves the theorem.\hfill$\square$
+
+\sect{4. Coefficients at finite cutoffs}
+For a fixed $r$, let $c_m(n)$ count the partitions above using only parts at most $m$. Start with $c_0(0)=1$ and $c_0(n)=0$ for $n>0$. For $1\le m\le n$, removing one copy of $m$ gives
+\[
+ c_m(n)-c_{m-1}(n)=
+ \begin{cases}
+ c_{m-1}(n-m)&\text{if $m$ is an allowed odd part},\\
+ c_m(n-m)&\text{if $m$ is an allowed even part},\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+For $m>n$ the difference is zero. Thus $c_n(n)$ is the final count. The two positive updates explain why adding larger parts preserves every witness.
+
+\verification{In Lean 4.34.1, \texttt{RogersRamanujan.quotientSigns} combines \texttt{sharmaG} and \texttt{sharmaH} with existence and uniqueness for the original quotients. The proof implements the updates on signed coefficients and checks cancellation degree by degree.}
+\refs
+\refitem{1}{Karan Sharma, \href{https://oeis.org/A403837}{OEIS A403837}, 19 December 2026.}
+\refitem{2}{Karan Sharma, \href{https://oeis.org/A403838}{OEIS A403838}, 19 December 2026.}
+\end{document}

@@ -10,7 +10,7 @@
 
 ### `entry.json`
 
-Copy this template and replace every value. The source is the publication, site or collection. Use the reference for its specific problem number, sequence ID or date. Add aliases or related search terms under keywords.
+Copy this template and replace every value. The source is the publication, site or collection. Use the reference for its specific problem number, sequence ID or date. Add aliases or related search terms under keywords. For additional entries from the same source, optionally include a `"related"` object mapping reference labels to HTTPS links, as in [MC-0006](problems/0006-rogers-ramanujan-signs/entry.json).
 
 ```json
 {

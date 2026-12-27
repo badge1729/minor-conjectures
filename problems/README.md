@@ -16,6 +16,7 @@
 ### Enumerative combinatorics
 
 - **[MC-0003.pdf](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0003-missing-binary-digit/MC-0003.pdf)** · [A329369 with one missing binary digit](0003-missing-binary-digit/) · [Download](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0003-missing-binary-digit/MC-0003.pdf) · [LaTeX](0003-missing-binary-digit/MC-0003.tex) · [Proof](0003-missing-binary-digit/PROOF.md) · [Lean](0003-missing-binary-digit/Proof.lean) · [#434911](<https://mathoverflow.net/questions/434911/closed-form-for-a2m2n-2p-1>)
+- **[MC-0006.pdf](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0006-rogers-ramanujan-signs/MC-0006.pdf)** · [Sign patterns in two Rogers–Ramanujan quotients](0006-rogers-ramanujan-signs/) · [Download](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0006-rogers-ramanujan-signs/MC-0006.pdf) · [LaTeX](0006-rogers-ramanujan-signs/MC-0006.tex) · [Proof](0006-rogers-ramanujan-signs/PROOF.md) · [Lean](0006-rogers-ramanujan-signs/Proof.lean) · [A403837](<https://oeis.org/A403837>) · [A403838](<https://oeis.org/A403838>)
 
 ### Graph theory
 
@@ -26,6 +27,7 @@
 
 - **[MC-0002.pdf](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0002-distance-four/MC-0002.pdf)** · [Distance-four greedy avoidance](0002-distance-four/) · [Download](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0002-distance-four/MC-0002.pdf) · [LaTeX](0002-distance-four/MC-0002.tex) · [Proof](0002-distance-four/PROOF.md) · [Lean](0002-distance-four/Proof.lean) · [A399049](<https://oeis.org/A399049>)
 - **[MC-0003.pdf](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0003-missing-binary-digit/MC-0003.pdf)** · [A329369 with one missing binary digit](0003-missing-binary-digit/) · [Download](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0003-missing-binary-digit/MC-0003.pdf) · [LaTeX](0003-missing-binary-digit/MC-0003.tex) · [Proof](0003-missing-binary-digit/PROOF.md) · [Lean](0003-missing-binary-digit/Proof.lean) · [#434911](<https://mathoverflow.net/questions/434911/closed-form-for-a2m2n-2p-1>)
+- **[MC-0006.pdf](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0006-rogers-ramanujan-signs/MC-0006.pdf)** · [Sign patterns in two Rogers–Ramanujan quotients](0006-rogers-ramanujan-signs/) · [Download](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0006-rogers-ramanujan-signs/MC-0006.pdf) · [LaTeX](0006-rogers-ramanujan-signs/MC-0006.tex) · [Proof](0006-rogers-ramanujan-signs/PROOF.md) · [Lean](0006-rogers-ramanujan-signs/Proof.lean) · [A403837](<https://oeis.org/A403837>) · [A403838](<https://oeis.org/A403838>)
 
 ### Recreational mathematics
 
@@ -53,4 +55,5 @@
 ### OEIS
 
 - **[MC-0002.pdf](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0002-distance-four/MC-0002.pdf)** · [Distance-four greedy avoidance](0002-distance-four/) · [Download](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0002-distance-four/MC-0002.pdf) · [LaTeX](0002-distance-four/MC-0002.tex) · [Proof](0002-distance-four/PROOF.md) · [Lean](0002-distance-four/Proof.lean) · [A399049](<https://oeis.org/A399049>)
+- **[MC-0006.pdf](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0006-rogers-ramanujan-signs/MC-0006.pdf)** · [Sign patterns in two Rogers–Ramanujan quotients](0006-rogers-ramanujan-signs/) · [Download](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0006-rogers-ramanujan-signs/MC-0006.pdf) · [LaTeX](0006-rogers-ramanujan-signs/MC-0006.tex) · [Proof](0006-rogers-ramanujan-signs/PROOF.md) · [Lean](0006-rogers-ramanujan-signs/Proof.lean) · [A403837](<https://oeis.org/A403837>) · [A403838](<https://oeis.org/A403838>)
 <!-- catalog:end -->

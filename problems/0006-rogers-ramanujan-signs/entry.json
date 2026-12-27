@@ -1,0 +1,21 @@
+{
+  "title": "Sign patterns in two Rogers–Ramanujan quotients",
+  "result": "Both sequences alternate in sign. The only zeros occur at indices 1 and 2 of A403837.",
+  "topics": [
+    "Integer sequences",
+    "Enumerative combinatorics"
+  ],
+  "keywords": [
+    "Rogers-Ramanujan",
+    "partitions",
+    "generating functions",
+    "Karan Sharma"
+  ],
+  "source": "OEIS",
+  "reference": "A403837",
+  "url": "https://oeis.org/A403837",
+  "theorem": "RogersRamanujan.quotientSigns",
+  "related": {
+    "A403838": "https://oeis.org/A403838"
+  }
+}
