@@ -1,0 +1,127 @@
+% Standalone source. Compile with Tectonic or run pdflatex twice.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Liu's inequality for a median and two angle bisectors},pdfauthor={badge1729},pdfsubject={MC-0008}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.08}
+\raggedbottom
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sect}[1]{\par\addvspace{12pt}{\large\bfseries #1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textit{#1.}\enspace}
+\newcommand{\summary}[1]{\begin{quote}\small\textbf{Abstract.} #1\end{quote}}
+\newcommand{\verification}[1]{\par\medskip{\small\raggedright\textit{\href{https://github.com/badge1729/minor-conjectures/blob/main/problems/0008-liu-median-bisectors/Proof.lean}{Lean formalization.}}\enspace #1\par}}
+\newcommand{\refs}{\sect{References}\small\raggedright}
+\newcommand{\refitem}[2]{\par\hangindent=1.8em\makebox[1.8em][l]{[#1]}#2\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Liu's inequality for a median\\and two angle bisectors\par}
+\vspace{3pt}
+badge1729\quad$\cdot$\quad MC-0008
+\end{center}
+\summary{We prove Jian Liu's Conjecture 1 by applying weighted Cauchy--Schwarz to one median and the other two internal angle bisectors. A polynomial identity gives the sharp constant and singles out equilateral triangles. We also derive the four inequalities in Liu's Remark 2.}
+
+\sect{1. The sharp bound}
+Let $a,b,c$ be the sides of a nondegenerate triangle $ABC$, opposite $A,B,C$. Write $m_a$ for the median from $A$ and $w_a,w_b,w_c$ for the internal angle bisectors. Put $T=bc+ca+ab$ and $L=m_a+w_b+w_c$.
+
+\begin{theorem}[Liu's Conjecture 1 {\normalfont[1]}]
+For every such triangle,
+\[
+                L\le \tfrac32\sqrt T . \tag{71}
+\]
+Equality holds if and only if $a=b=c$.
+\end{theorem}
+
+\lead{The three lengths}Write $m=m_a$, $u=w_b$ and $v=w_c$. The median formula gives $4m^2=2b^2+2c^2-a^2$. The bisector from $B$ divides $AC$ into lengths $bc/(a+c)$ and $ba/(a+c)$. Stewart's theorem gives $u^2=ac-acb^2/(a+c)^2$, and exchanging $b,c$ gives the formula for $v$.
+
+By symmetry assume $c\le b$. With $s=(a+b+c)/2$, put
+\[
+ x=s-a,\qquad y=s-b,\qquad z=s-c.
+\]
+All three are positive, $y\le z$, and $a=y+z$, $b=x+z$, $c=x+y$. Thus
+\[
+ 4m^2=4xs+(y-z)^2,\quad (a+c)^2u^2=4acys,\quad (a+b)^2v^2=4abzs.
+\]
+
+\lead{Choice of weights}Take $\alpha=a+c=x+2y+z$, $\beta=x+3y$ and $\gamma=2a$. These weights coincide for equal sides. Choosing $\alpha=a+c$ makes the first two denominators share a factor, while $\gamma$ cancels the factor $a$ in $v^2$. Cauchy--Schwarz gives
+\[
+ 4L^2\le(\alpha+\beta+\gamma)
+ \left(\frac{4m^2}{\alpha}+\frac{4u^2}{\beta}+\frac{4v^2}{\gamma}\right).
+\]
+We will bound this right side by $9T$.
+
+\newpage
+\sect{2. A polynomial certificate and the equality case}
+Write $M=4xs+(y-z)^2$ and $g=(a+b)^2$. Subtract the Cauchy--Schwarz upper bound from $9T$ and multiply by $\alpha^2\beta g>0$. The result is
+\[
+ P=9T\alpha^2\beta g-(\alpha+\beta+\gamma)
+    \bigl(M\alpha\beta g+16acys\,g+8bzs\,\alpha^2\beta\bigr).
+\]
+Thus $0\le P$ suffices for the inequality, and equality in (71) requires $P=0$.
+
+Set $q=z-y\ge0$ and $d=x-y$. The difference $d$ may have either sign. Substituting $z=y+q$ and collecting terms gives
+\[
+\begin{aligned}
+4P={}&(2d-q)^2F_0+q(3d-q)^2F_1+q^2(4d-q)^2F_2\\
+     &+qd^2F_3+q^3(666y^4+6xy^3)+q^4(149y^3+24xy^2),
+\end{aligned}
+\]
+where the four coefficients are
+\[
+\begin{aligned}
+F_0={}&855y^5+1281xy^4+722x^2y^3+190x^3y^2+23x^4y+x^5,\\
+F_1={}&610y^4+712xy^3+280x^2y^2+30x^3y,\\
+F_2={}&140y^3+70xy^2+x^2y,\\
+F_3={}&1734y^4+1688xy^3+600x^2y^2+210x^3y+24x^4\\
+ &+q(4869y^3+4541xy^2+1283x^2y+87x^3)\\
+ &+q^2(3348y^2+1786xy+224x^2)+q^3(967y+248x)+96q^4.
+\end{aligned}
+\]
+The identity can be checked by expansion. Each $F_i$ is positive, so every summand in $4P$ is nonnegative. This proves $4L^2\le9T$ and hence (71).
+
+\lead{Equality}If $P=0$, the term $q^3(666y^4+6xy^3)$ forces $q=0$. The first summand then becomes $4d^2F_0$, so $d=0$ as well. Therefore $x=y=z$ and $a=b=c$. Conversely, for an equilateral triangle each of the three segments has length $\sqrt3\,a/2$ and $T=3a^2$. Thus equality holds and the coefficient $3/2$ is best possible.\hfill$\square$
+
+\verification{The file \texttt{Liu.lean} checks the weighted inequality, the polynomial identity and the necessity of equal sides over ordered fields. In \texttt{Proof.lean}, \texttt{liu\_conjecture\_real} proves (71) and both directions of the equality statement using the real side-length formulas. The Euclidean interpretation of those formulas is given on page one.}
+
+\newpage
+\sect{3. The four consequences in Remark 2}
+We retain Liu's equation numbers. Write $R,r$ for the circumradius and inradius of $ABC$ and $r_a,r_b,r_c$ for its exradii.
+
+\lead{Subtriangle circumradii}For an interior point $P$, let $R_a,R_b,R_c$ denote the circumradii of $BPC,CPA,APB$. By [1, (6)] and (71),
+\[
+       R_a+R_b+R_c\ge\sqrt T\ge \tfrac23 L. \tag{72}
+\]
+For completeness, let $\theta_a=\angle BPC$ and let $e_a$ be the unit vector along $PA$, with cyclic notation. Put $X_a=2R_a$, so $a=X_a\sin\theta_a$. Since the three angles sum to $2\pi$,
+\[
+ 2\sin\theta_a\sin\theta_b=\cos(\theta_a-\theta_b)-\cos\theta_c
+ \le 1-\cos\theta_c.
+\]
+Since $e_a\cdot e_b=\cos\theta_c$, multiplication by $2X_aX_b$ and cyclic summation yield
+$4T\le(\sum X_a)^2-\|\sum X_a e_a\|^2$. This proves the first bound.
+
+\lead{Semiperimeter}The identity $4s^2-3T=\tfrac12((a-b)^2+(b-c)^2+(c-a)^2)$ gives
+\[
+                 L\le\tfrac32\sqrt T\le\sqrt3\,s. \tag{73}
+\]
+
+\lead{Circumradius and inradius}By [1, (14)], $T=s^2+4Rr+r^2$. Gerretsen's bound $s^2\le4R^2+4Rr+3r^2$ [1, (17)] gives $T\le4(R+r)^2$, so
+\[
+                 L\le3(R+r). \tag{74}
+\]
+
+\lead{Exradii}The upper half of Liu's double inequality [1, (10)] gives
+$2L\le3\sqrt T\le w_a+w_b+w_c+r_a+r_b+r_c$. Subtract $w_b+w_c$ to obtain
+\[
+                 2m_a+w_b+w_c\le w_a+r_a+r_b+r_c. \tag{75}
+\]
+Equality in each bound requires equality in (71). For (72), the three angles must also be equal. Then the cosine rule gives $0=a^2-b^2=(PB-PA)(PA+PB+PC)$ and similarly $PB=PC$, so $P$ is the center. Equilateral triangles attain all four bounds, taking $P$ at the center in (72).
+
+{\small Lean proves (73) and (74) directly from side lengths. For (72) and (75) it verifies the deductions with [1, (6)] and [1, (10)] respectively as explicit hypotheses.}
+\refs
+\refitem{1}{Jian Liu, \href{https://files.ele-math.com/articles/jmi-15-92.pdf\#page=13}{\emph{Proof of a double inequality in triangles}}, J. Math. Inequal. \textbf{15} (2021), 1361--1374. Conjecture 1 and Remark 2, p.~1373.}
+\end{document}

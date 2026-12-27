@@ -47,7 +47,7 @@ When a result needs a library, isolate its Lake project in the entry folder. Com
 
 ## Verification
 
-Install [Python 3.10 or later](https://www.python.org/downloads/) and [elan](https://github.com/leanprover/elan). Run the commands from the repository root. The catalog script uses only the standard library. For a full check, first [fetch the Mathlib cache](problems/0005-abc-spectral-radius/#verification) for MC-0005 to avoid compiling its dependencies from source.
+Install [Python 3.10 or later](https://www.python.org/downloads/) and [elan](https://github.com/leanprover/elan). Run the commands from the repository root. The catalog script uses only the standard library. For a full check, first fetch the Mathlib cache in each Lake project using the instructions for [MC-0005](problems/0005-abc-spectral-radius/#verification) and [MC-0008](problems/0008-liu-median-bisectors/#verification).
 
 The PDF checks require Poppler’s `pdftoppm` and `python -m pip install "pypdf>=6,<7"`. The live check uses `curl` after a push to `main`. It verifies that jsDelivr serves the paper as `application/pdf` and that both jsDelivr and GitHub deliver the committed bytes. If a new version is still cached, rerun the check after the cache refreshes. CI checks the committed files and builds each paper from source in a temporary directory.
 

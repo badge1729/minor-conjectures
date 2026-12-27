@@ -52,6 +52,9 @@ jobs:
         working-directory: problems/0005-abc-spectral-radius
         run: |
           lake exe cache get Mathlib.Analysis.Real.Sqrt Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity Mathlib.Tactic.FieldSimp Mathlib.Tactic.Ring Mathlib.Tactic.GCongr Mathlib.Algebra.BigOperators.Group.Finset.Basic Mathlib.Algebra.Order.BigOperators.Group.Finset
+      - name: Fetch compiled Mathlib dependencies for MC-0008
+        working-directory: problems/0008-liu-median-bisectors
+        run: lake exe cache get Mathlib.Analysis.Real.Sqrt Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp
       - run: python scripts/catalog.py check
       - name: Compare the ABC spectrum and certificate through order six
         run: node problems/0005-abc-spectral-radius/Check.mjs

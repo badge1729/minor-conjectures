@@ -1,0 +1,21 @@
+{
+  "title": "Liu’s inequality for a median and two angle bisectors",
+  "result": "The median from A and the internal bisectors from B and C sum to at most (3/2)√(bc + ca + ab), with equality exactly for equilateral triangles.",
+  "topics": [
+    "Euclidean geometry",
+    "Inequalities"
+  ],
+  "keywords": [
+    "Jian Liu",
+    "triangle",
+    "angle bisectors",
+    "weighted Cauchy–Schwarz",
+    "Remark 2",
+    "exradii",
+    "Gerretsen"
+  ],
+  "source": "Journal of Mathematical Inequalities",
+  "reference": "Conjecture 1 (71), 2021",
+  "url": "https://files.ele-math.com/articles/jmi-15-92.pdf#page=13",
+  "theorem": "liu_conjecture_real"
+}
