@@ -9,6 +9,10 @@
 
 - **[MC-0002.pdf](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0002-distance-four/MC-0002.pdf)** · [Distance-four greedy avoidance](0002-distance-four/) · [Download](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0002-distance-four/MC-0002.pdf) · [LaTeX](0002-distance-four/MC-0002.tex) · [Proof](0002-distance-four/PROOF.md) · [Lean](0002-distance-four/Proof.lean) · [A399049](<https://oeis.org/A399049>)
 
+### Combinatorial games
+
+- **[MC-0007.pdf](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0007-hypercube-liminal-burning/MC-0007.pdf)** · [Persistent liminal burning on the hypercube with up to n choices](0007-hypercube-liminal-burning/) · [Download](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0007-hypercube-liminal-burning/MC-0007.pdf) · [LaTeX](0007-hypercube-liminal-burning/MC-0007.tex) · [Proof](0007-hypercube-liminal-burning/PROOF.md) · [Lean](0007-hypercube-liminal-burning/Proof.lean) · [2505.10727 · Section 6](<https://arxiv.org/pdf/2505.10727#page=26>)
+
 ### Diophantine equations
 
 - **[MC-0001.pdf](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0001-friedman-nine/MC-0001.pdf)** · [Friedman’s nine-cell sum-product polyomino](0001-friedman-nine/) · [Download](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0001-friedman-nine/MC-0001.pdf) · [LaTeX](0001-friedman-nine/MC-0001.tex) · [Proof](0001-friedman-nine/PROOF.md) · [Lean](0001-friedman-nine/Proof.lean) · [October 2018](<https://erich-friedman.github.io/mathmagic/1018.html>)
@@ -22,6 +26,7 @@
 
 - **[MC-0004.pdf](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0004-mizzi-odd-cycles/MC-0004.pdf)** · [Mizzi’s odd cycles in graphs with a common canonical double cover](0004-mizzi-odd-cycles/) · [Download](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0004-mizzi-odd-cycles/MC-0004.pdf) · [LaTeX](0004-mizzi-odd-cycles/MC-0004.tex) · [Proof](0004-mizzi-odd-cycles/PROOF.md) · [Lean](0004-mizzi-odd-cycles/Proof.lean) · [2603.27559v4 §7](<https://arxiv.org/html/2603.27559v4#S7>)
 - **[MC-0005.pdf](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0005-abc-spectral-radius/MC-0005.pdf)** · [ABC spectral radius at √2](0005-abc-spectral-radius/) · [Download](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0005-abc-spectral-radius/MC-0005.pdf) · [LaTeX](0005-abc-spectral-radius/MC-0005.tex) · [Proof](0005-abc-spectral-radius/PROOF.md) · [Lean](0005-abc-spectral-radius/Proof.lean) · [2008.00689 · Conjecture 4.1](<https://arxiv.org/pdf/2008.00689#page=15>)
+- **[MC-0007.pdf](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0007-hypercube-liminal-burning/MC-0007.pdf)** · [Persistent liminal burning on the hypercube with up to n choices](0007-hypercube-liminal-burning/) · [Download](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0007-hypercube-liminal-burning/MC-0007.pdf) · [LaTeX](0007-hypercube-liminal-burning/MC-0007.tex) · [Proof](0007-hypercube-liminal-burning/PROOF.md) · [Lean](0007-hypercube-liminal-burning/Proof.lean) · [2505.10727 · Section 6](<https://arxiv.org/pdf/2505.10727#page=26>)
 
 ### Integer sequences
 
@@ -43,6 +48,7 @@
 
 - **[MC-0004.pdf](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0004-mizzi-odd-cycles/MC-0004.pdf)** · [Mizzi’s odd cycles in graphs with a common canonical double cover](0004-mizzi-odd-cycles/) · [Download](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0004-mizzi-odd-cycles/MC-0004.pdf) · [LaTeX](0004-mizzi-odd-cycles/MC-0004.tex) · [Proof](0004-mizzi-odd-cycles/PROOF.md) · [Lean](0004-mizzi-odd-cycles/Proof.lean) · [2603.27559v4 §7](<https://arxiv.org/html/2603.27559v4#S7>)
 - **[MC-0005.pdf](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0005-abc-spectral-radius/MC-0005.pdf)** · [ABC spectral radius at √2](0005-abc-spectral-radius/) · [Download](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0005-abc-spectral-radius/MC-0005.pdf) · [LaTeX](0005-abc-spectral-radius/MC-0005.tex) · [Proof](0005-abc-spectral-radius/PROOF.md) · [Lean](0005-abc-spectral-radius/Proof.lean) · [2008.00689 · Conjecture 4.1](<https://arxiv.org/pdf/2008.00689#page=15>)
+- **[MC-0007.pdf](https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/0007-hypercube-liminal-burning/MC-0007.pdf)** · [Persistent liminal burning on the hypercube with up to n choices](0007-hypercube-liminal-burning/) · [Download](https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems/0007-hypercube-liminal-burning/MC-0007.pdf) · [LaTeX](0007-hypercube-liminal-burning/MC-0007.tex) · [Proof](0007-hypercube-liminal-burning/PROOF.md) · [Lean](0007-hypercube-liminal-burning/Proof.lean) · [2505.10727 · Section 6](<https://arxiv.org/pdf/2505.10727#page=26>)
 
 ### Math Magic
 

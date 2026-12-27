@@ -1,0 +1,20 @@
+{
+  "title": "Persistent liminal burning on the hypercube with up to n choices",
+  "result": "For n ≥ 160 and every capacity 2 ≤ k ≤ n, optimal play under persistent eligibility lasts exactly n − 1 rounds.",
+  "topics": [
+    "Graph theory",
+    "Combinatorial games"
+  ],
+  "keywords": [
+    "graph burning",
+    "hypercube",
+    "Saboteur",
+    "Arsonist",
+    "Bonato",
+    "linear capacity"
+  ],
+  "source": "arXiv",
+  "reference": "2505.10727 · Section 6",
+  "url": "https://arxiv.org/pdf/2505.10727#page=26",
+  "theorem": "LiminalBurning.linear_capacity"
+}

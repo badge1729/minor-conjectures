@@ -1,0 +1,100 @@
+% Standalone source. Compile with Tectonic or run pdflatex twice.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Persistent liminal burning on the hypercube with up to n choices},pdfauthor={badge1729},pdfsubject={MC-0007}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.08}
+\raggedbottom
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sect}[1]{\par\addvspace{12pt}{\large\bfseries #1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textit{#1.}\enspace}
+\newcommand{\summary}[1]{\begin{quote}\small\textbf{Abstract.} #1\end{quote}}
+\newcommand{\verification}[1]{\par\medskip{\small\raggedright\textit{\href{https://github.com/badge1729/minor-conjectures/blob/main/problems/0007-hypercube-liminal-burning/Proof.lean}{Lean formalization.}}\enspace #1\par}}
+\newcommand{\refs}{\sect{References}\small\raggedright}
+\newcommand{\refitem}[2]{\par\hangindent=1.8em\makebox[1.8em][l]{[#1]}#2\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Persistent liminal burning on the\\hypercube with up to $n$ choices\par}
+\vspace{3pt}
+badge1729\quad$\cdot$\quad MC-0007
+\end{center}
+
+\summary{On the $n$-cube, the persistent liminal burning game lasts exactly $n-1$ rounds for $n\ge160$ and every capacity $2\le k\le n$. We construct $n$ safe choices at each middle rank. For the converse, one extra coordinate turns the last possible survivors into a two-element obstruction.}
+
+\sect{1. The game and the result}
+Identify the vertices of $Q_n$ with the subsets of $U=\{0,\ldots,n-1\}$. Two vertices are adjacent if they differ in one coordinate. Initially no vertex is burning. Each round proceeds in this order.
+\begin{enumerate}
+\item Fire spreads one edge from every burning vertex. Burning is permanent.
+\item The Saboteur reveals $k$ previously unseen unburned vertices, or all such vertices if fewer than $k$ remain.
+\item The Arsonist ignites any revealed unburned vertex. An unused offer remains eligible in later rounds until it burns.
+\end{enumerate}
+Play ends as soon as all vertices burn. The Saboteur maximizes the number of rounds and the Arsonist minimizes it.
+
+\begin{theorem}
+For $n\ge160$ and $2\le k\le n$, the value of this game on $Q_n$ is $n-1$.
+\end{theorem}
+
+Bonato, Marbach, Marcoux and Mishura~[1] asked about fixed capacities. We use persistent eligibility, as in the arguments for their Theorems 10 and 11. A previous formalization~[2] gives $n-1$ for $k\ge2$ and $n\ge4k+5$. For $n\ge160$ the additional range here is $(n-5)/4<k\le n$. We do not determine the smallest sufficient dimension.
+
+\lead{Distance test}Translate all vertices by symmetric difference with the first ignition, so that the first source is $\varnothing$. This preserves distance. Just before ignition in round $j$, a vertex $Y$ is unburned exactly when each earlier source $X_i$ satisfies
+\[
+ d(X_i,Y)=|Y|-|X_i|+2|X_i\setminus Y|>j-i.
+\]
+In particular $|Y|\ge j$ for $j\ge2$. For $|X_i|=i$ and $|Y|=j$, the test against $X_i$ reduces to $X_i\not\subseteq Y$.
+
+\newpage
+\sect{2. The Saboteur can delay completion through round $n-2$}
+\lead{Opening}Reveal $k$ singletons. After translating by the chosen singleton $\{p\}$, all unused offers are pairs containing $p$. Reveal $k$ pairs avoiding $p$ in round two. There are $\binom{n-1}{2}\ge n$ such pairs, all fresh and unburned. Every legal reply is a pair. Relabel its coordinates as $0,1$. By round three the origin has burned every pair.
+
+\lead{Middle ranks}For $3\le i\le n-3$ we construct $n$ distinct sets of size $i$ with no earlier set contained in a later one. Put $m=\lfloor n/2\rfloor$ and $h=\lfloor n/6\rfloor$. For $3\le i\le m$ and $0\le j<n$ use the labels
+\[
+\begin{aligned}
+ a_j&=2+\lfloor j/6\rfloor,& c_i&=33+h+\lfloor i/4\rfloor,\\
+ b_{ij}&=3+h+5(j\bmod6)+e_i,&
+ e_i&=\begin{cases}4&i=3,\\i\bmod4&i\ge4.\end{cases}
+\end{aligned}
+\]
+At rank three take $\{0,a_j,b_{3j}\}$. For $4\le i\le m$ take
+\[
+ \{0,a_j,b_{ij},c_i\}\ \cup\ \{m+t:0\le t<i-4\}.
+\]
+The labels lie in disjoint ranges since $2\le a_j\le2+h$, $3+h\le b_{ij}\le32+h$ and $33+h\le c_i<m$. For the last inequality, at $n=160$ the upper bound is $33+26+20=79$. For $n\ge161$ use
+\[
+ 33+\lfloor n/6\rfloor+\lfloor n/8\rfloor
+ \le 33+7n/24 < (n-1)/2 \le m.
+\]
+The padding stays below $n$. Containment forces equal $a$ and $b$ labels, which recover $j$ and $e_i$. The value $4$ distinguishes rank three. Otherwise equality of the $c$ labels also forces equal ranks.
+
+For $i>m$ take complements in $U$ of the sets at rank $n-i$. This reverses containment. Every lower set contains $0$ and omits $1$, and every upper set omits $0$. Thus no earlier set lies in a later one, and none contains $\{0,1\}$. Reveal any $k$ sets at each rank. They are fresh by size and safe by the distance test. The origin burns all unused offers by the next round.
+
+\lead{Last offer}In round $n-2$ reveal $k$ of the $n$ sets of size $n-1$. They are fresh and at distance at least $n-1-i$ from each earlier source $X_i$. The full set $U$ has distance $n-|X_i|\ge n-i$ from each earlier source. It differs from every available reply, so it survives this round.
+
+\newpage
+\sect{3. The Arsonist can finish by round $n-1$}
+Suppose the Saboteur could ensure survival through round $n-1$. Fix a play consistent with that strategy through round $n-3$. Just before ignition in round $n-1$ there must be at least two unburned vertices. A sole survivor would be eligible, since a shortage forces every remaining fresh vertex to be revealed.
+
+\lead{Two replies}There must be two distinct legal replies in round $n-2$, each allowing at least two such final candidates. A full offer suffices since $k\ge2$. In a shortage, take one legal reply and consider a final candidate after it. This vertex was already unburned before that reply, differs from it and was eligible because all fresh vertices had been revealed. The strategy must handle this alternative as well.
+
+\lead{One more coordinate}For $2\le i\le n-2$, each source $X_i$ on either continuation has size at least $i$. A final candidate $Y$ has size at least $n-1$, so
+\[
+ n-1-i<d(X_i,Y)\le n+1-|X_i|.
+\]
+Indeed at most one coordinate of $X_i$ can be absent from $Y$. Hence $|X_i|\le i+1$. Enlarge $U$ by one common coordinate $*$ and add it to each source of size $i$, leaving sets of size $i+1$ unchanged. Apply the same rule to final candidates with $i=n-1$.
+
+A lifted set at round $i$ now has size $i+1$. If it lay inside a later lift at round $j$, deleting $*$ would leave nested sets differing in at most $j-i$ coordinates, contrary to the distance test. Each final lift misses exactly one coordinate, which must therefore belong to every earlier lift from round two onward. The missing coordinate determines the original vertex.
+
+\lead{The obstruction}Let $A,B,C$ be the common lifts in rounds two, three and four, of sizes $3,4,5$. Since $A\not\subseteq B$, at most two coordinates lie in $A\cap B\cap C$. Both replies must therefore preserve the same two candidate coordinates $u,v$.
+
+Each penultimate lift misses a pair disjoint from $\{u,v\}$ that meets $A,B,C$. One member must be the third element of $A$, absent from both $B$ and $C$ by noncontainment. The other lies in $(B\cap C)\setminus\{u,v\}$, of size at most one since $B\not\subseteq C$. Thus the replies coincide, a contradiction.\hfill$\square$
+
+\verification{In Lean 4.34.1, \texttt{LiminalBurning.linear\_capacity} proves survival through $n-2$ and its impossibility through $n-1$. Finite perfect-information play gives the value above.}
+\refs
+\refitem{1}{Bonato, Marbach, Marcoux and Mishura, \href{https://arxiv.org/pdf/2505.10727\#page=26}{\emph{Between burning and cooling}}, Section 6, arXiv:2505.10727.}
+\refitem{2}{The Omega Institute, \href{https://the-omega-institute.github.io/trureturing-mdbook/Problems/fixed-capacity-liminal-burning-large-hypercubes.html}{\emph{Fixed-capacity liminal burning on large hypercubes}}.}
+\end{document}
