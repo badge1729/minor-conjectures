@@ -10,3 +10,5 @@ problems/**/*.log
 problems/**/*.out
 problems/**/*.synctex.gz
 problems/*/replay-*/
+
+problems/*/.verify-*/

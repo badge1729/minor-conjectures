@@ -1,0 +1,108 @@
+% Standalone source. Compile with Tectonic, or run pdflatex twice.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.08in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Weakly sum-free sets in finite abelian groups of type III},pdfauthor={badge1729},pdfsubject={MC-0010}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.06}
+\raggedbottom
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newcommand{\sect}[1]{\par\addvspace{11pt}{\large\bfseries #1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textit{#1.}\enspace}
+\newcommand{\refitem}[2]{\par\hangindent=1.8em\makebox[1.8em][l]{[#1]}#2\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Weakly sum-free sets in finite abelian\\groups of type III\par}
+\vspace{3pt}
+badge1729\quad$\cdot$\quad MC-0010
+\end{center}
+
+Let $G$ be a finite abelian group of order $n$ and exponent $m$. A subset $A$ is
+\emph{weakly sum-free} if $a+b\notin A$ whenever $a,b\in A$ are distinct.
+Ordinary sum-freeness imposes the same condition also when $a=b$.
+Write $\widehat\mu(G)$ and $\mu(G)$ for the respective maximum sizes.
+
+\begin{theorem}
+If every divisor of $n$ is congruent to $1$ modulo $3$, then
+\[
+ \widehat\mu(G)=\mu(G)+1
+ =\frac{n}{m}\left\lfloor\frac{m}{3}\right\rfloor+1.
+\]
+\end{theorem}
+
+These are precisely the groups of type III. Francis proved the lower bound
+in Theorem 14 of [1] and asked whether equality always holds.
+We use the ordinary maximum of Green and Ruzsa [2, Theorem 1.5].
+
+\sect{1. The upper bound}
+
+Let $A$ be weakly sum-free. If it is sum-free, then $|A|\le\mu(G)$.
+Otherwise choose $x$ with $x,2x\in A$. Put $H=\langle x\rangle$,
+$d=|H|$ and $B=A\setminus\{2x\}$.
+
+Fix a coset $C$ of $H$ and put $S=B\cap C$. The three subsets
+\[
+ S,\qquad S+x,\qquad S+2x
+\]
+of $C$ are pairwise disjoint. Indeed, if $y,y+x\in S$, the sum
+$y+x\in A$ forces $y=x$. But then $y+x=2x$ was deleted.
+Translating gives disjointness of the last two sets.
+If $y,y+2x\in S$, the sum $y+2x\in A$ forces $y=2x$, again impossible.
+
+Consequently $3|S|\le d$. Since $d\equiv1\pmod3$, each coset has
+at least one point outside these three translates. Summing the integer
+bound over all $n/d$ cosets gives
+\[
+ |A|-1\le\frac nd\left\lfloor\frac d3\right\rfloor
+ =\frac{n-n/d}{3}\le\frac{n-n/m}{3}=\mu(G).
+\]
+Here $d\mid m$, and $m\mid n$ gives $m\equiv1\pmod3$.
+The last equality uses [2]. This proves the required upper bound.
+
+\newpage
+\sect{2. Attainment}
+
+Write $m=3s+1$. By the structure theorem for finite abelian groups,
+$G$ has a cyclic factor of order $m$. Let $\pi:G\to\mathbb Z/m\mathbb Z$
+be the corresponding projection, and use representatives $0,\ldots,3s$.
+Set
+\[
+ B=\pi^{-1}(\{s+1,\ldots,2s\}),\qquad
+ A=B\cup\{z\},\quad \pi(z)=s.
+\]
+Each fibre has $n/m$ elements. Thus $|B|=sn/m$ and $|A|=sn/m+1$.
+
+For two elements of $A$ the sum of their representatives lies between
+$2s$ and $4s$. If it wraps around modulo $m$, the reduced value is at
+most $s-1$. Otherwise it can lie in $[s,2s]$ only at $2s$, requiring
+both representatives to equal $s$. Only $z$ has that representative
+in $A$. Thus $B$ is sum-free and $A$ is weakly sum-free. This includes
+the trivial group, where $s=0$ and $B$ is empty. \hfill$\square$
+
+\sect{3. Equality in the coset bound}
+
+Suppose $|A|=\mu(G)+1$. There must be a pair $x,2x\in A$.
+For \emph{every} such pair equality holds throughout the bound on page 1.
+The second inequality forces $d=m$, and the first forces
+\[
+ \bigl|(A\setminus\{2x\})\cap C\bigr|=s
+ \quad\text{for every coset } C\text{ of }\langle x\rangle.
+\]
+Thus $\langle x\rangle$ contains $s+1$ elements of $A$ and each
+other coset contains $s$.
+
+For example, $C_7^3$ and $C_7\times C_{49}$ both have order $343$,
+where $C_r$ denotes a cyclic group of order $r$. Their exponents
+are $7$ and $49$, so their weak maxima are $99$ and $113$, respectively.
+
+\sect{References}
+\refitem{1}{P. Francis, \href{https://peterefrancis.com/pdf/Maximal\%20Sizes\%20of\%20Weak\%20\%282\%2C\%201\%29-Sum-Free\%20Sets\%20in\%20Finite\%20Abelian\%20Groups.pdf\#page=11}{\emph{Maximal Sizes of Weak $(2,1)$-Sum-Free Sets in Finite Abelian Groups}} (2020), Theorem 14 and \S4, p.~11.}
+\refitem{2}{B. Green and I. Z. Ruzsa, \href{https://arxiv.org/abs/math/0307142}{\emph{Sum-free sets in abelian groups}}, Israel J. Math. \textbf{147} (2005), 157--188.}
+
+\smallskip
+\href{https://github.com/badge1729/minor-conjectures/blob/main/problems/0010-francis-type-iii/Proof.lean}{\underline{Lean formalization}} \quad\texttt{FrancisTypeIII}, \texttt{WeakSum.extremal\_cosets}.
+\end{document}

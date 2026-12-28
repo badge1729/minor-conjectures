@@ -1,0 +1,19 @@
+{
+  "title": "Weakly sum-free sets in finite abelian groups of type III",
+  "result": "In every type III group the weak maximum exceeds the ordinary maximum by exactly one. Every doubled pair in a largest weakly sum-free set starts with an element of full exponent.",
+  "topics": [
+    "Additive combinatorics",
+    "Finite abelian groups"
+  ],
+  "keywords": [
+    "type III",
+    "restricted sumsets",
+    "coset packing",
+    "group exponent",
+    "Green–Ruzsa"
+  ],
+  "source": "Peter Francis",
+  "reference": "Type III question (2020), §4, p. 11",
+  "url": "https://peterefrancis.com/pdf/Maximal%20Sizes%20of%20Weak%20%282%2C%201%29-Sum-Free%20Sets%20in%20Finite%20Abelian%20Groups.pdf#page=11",
+  "theorem": "FrancisTypeIII"
+}
