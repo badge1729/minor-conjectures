@@ -1,0 +1,20 @@
+{
+  "title": "Counterexamples to Bajnok’s rank-two weak sum-free conjecture",
+  "result": "On ℤ/n × ℤ/(3n), the weak and ordinary maxima both equal n² whenever n > 1 and every prime factor of n is 1 modulo 3.",
+  "topics": [
+    "Additive combinatorics",
+    "Finite abelian groups"
+  ],
+  "keywords": [
+    "Béla Bajnok",
+    "Peter Francis",
+    "weakly sum-free sets",
+    "restricted sumsets",
+    "type II",
+    "ℤ₇ × ℤ₂₁"
+  ],
+  "source": "Peter Francis",
+  "reference": "Conjecture 12 (Bajnok), 2019",
+  "url": "https://peterefrancis.com/pdf/The%20Maximum%20Size%20of%20Weak%20%28k%2C%20l%29-Sum-Free%20Sets.pdf#page=7",
+  "theorem": "Bajnok.mc0009"
+}
