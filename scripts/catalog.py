@@ -1,5 +1,6 @@
 """Build, search and check the Minor Conjectures catalog. Python 3.10+."""
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -15,17 +16,49 @@ START, END = "<!-- catalog:start -->", "<!-- catalog:end -->"
 RAW = "https://raw.githubusercontent.com/badge1729/minor-conjectures/main/problems"
 
 
+def paper_path(slug, code):
+    path = f"{slug}/{code}.pdf"
+    if (PROBLEMS / slug / "original").is_dir():
+        # Replaced papers can otherwise show the first edition from a CDN cache.
+        digest = hashlib.sha256((PROBLEMS / path).read_bytes()).hexdigest()
+        return f"{path}?v={digest[:12]}"
+    return path
+
+
 def reader(slug, code):
-    return f"https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/{slug}/{code}.pdf"
+    return f"https://cdn.jsdelivr.net/gh/badge1729/minor-conjectures@main/problems/{paper_path(slug, code)}"
 
 
 def download(slug, code):
-    return f"{RAW}/{slug}/{code}.pdf"
+    return f"{RAW}/{paper_path(slug, code)}"
 
 
 def require(ok, message):
     if not ok:
         raise ValueError(message)
+
+
+def check_files(slug, code):
+    folder = PROBLEMS / slug
+    for name in ("README.md", "PROOF.md", "Proof.lean", f"{code}.tex"):
+        path = folder / name
+        require(path.is_file() and path.read_text("utf-8").strip(), f"Missing or empty: {path}")
+    pdf = folder / f"{code}.pdf"
+    require(pdf.is_file(), f"Missing paper: {pdf}")
+    data = pdf.read_bytes()
+    require(data.startswith(b"%PDF-") and data.rstrip().endswith(b"%%EOF"),
+            f"Invalid or truncated PDF: {pdf}")
+    page = (folder / "README.md").read_text("utf-8")
+    for link in (reader(slug, code), f"{code}.tex", download(slug, code)):
+        require(f"]({link})" in page, f"{code}: missing entry link to {link}")
+    proof = (folder / "PROOF.md").read_text("utf-8")
+    require(f"]({reader(slug, code)})" in proof, f"{code}: missing paper in text proof")
+
+
+def editions(e):
+    yield e
+    if e["original_theorem"]:
+        yield dict(e, slug=e["slug"] + "/original", theorem=e["original_theorem"])
 
 
 def entries():
@@ -38,21 +71,12 @@ def entries():
         code = "MC-" + match[1]
         require(code not in seen and code != "MC-0000", f"Invalid or duplicate ID: {code}")
         seen.add(code)
-        for name in ("README.md", "PROOF.md", "Proof.lean", "entry.json", f"{code}.tex"):
-            path = folder / name
-            require(path.is_file() and path.read_text("utf-8").strip(), f"Missing or empty: {path}")
-        pdf = folder / f"{code}.pdf"
-        require(pdf.is_file(), f"Missing paper: {pdf}")
-        data = pdf.read_bytes()
-        require(data.startswith(b"%PDF-") and data.rstrip().endswith(b"%%EOF"),
-                f"Invalid or truncated PDF: {pdf}")
-        page = (folder / "README.md").read_text("utf-8")
-        for link in (reader(folder.name, code), f"{code}.tex", download(folder.name, code)):
-            require(f"]({link})" in page, f"{code}: missing entry link to {link}")
-        proof = (folder / "PROOF.md").read_text("utf-8")
-        require(f"]({reader(folder.name, code)})" in proof, f"{code}: missing paper in text proof")
+        require((folder / "entry.json").is_file(), f"{code}: missing entry.json")
         item = json.loads((folder / "entry.json").read_text("utf-8"))
-        require(isinstance(item, dict) and set(item) - {"related"} == FIELDS, f"{code}: check entry.json fields")
+        require(isinstance(item, dict) and set(item) - {"related", "original_theorem"} == FIELDS, f"{code}: check entry.json fields")
+        original = item.pop("original_theorem", None)
+        require(bool(original) == (folder / "original").is_dir(),
+                f"{code}: original/ and original_theorem must be supplied together")
         related = item.pop("related", {})
         require(isinstance(related, dict), f"{code}: related must map references to URLs")
         for label, link in related.items():
@@ -69,9 +93,13 @@ def entries():
                         f"{code}: invalid {field}")
         url = urlsplit(item["url"])
         require(url.scheme in ("http", "https") and url.netloc, f"{code}: invalid source URL")
-        require(re.fullmatch(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*", item["theorem"]),
-                f"{code}: invalid theorem name")
-        yield dict(item, code=code, slug=folder.name, related=related)
+        entry = dict(item, code=code, slug=folder.name, related=related, original_theorem=original)
+        for edition in editions(entry):
+            require(isinstance(edition["theorem"], str)
+                    and re.fullmatch(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)*", edition["theorem"]),
+                    f"{code}: invalid theorem name")
+            check_files(edition["slug"], code)
+        yield entry
 
 
 def references(e, include_source=False):
@@ -93,8 +121,10 @@ def render(items):
         terms = ", ".join(e["topics"] + e["keywords"])
         code, slug = e["code"], e["slug"]
         path = f"problems/{slug}"
+        supplement = (f"<br>[Original PDF]({reader(slug + '/original', code)})"
+                      if e["original_theorem"] else "")
         rows.append(f"| **[{code}.pdf]({reader(slug, code)})**<br>"
-                    f"[Download]({download(slug, code)}) | "
+                    f"[Download]({download(slug, code)}){supplement} | "
                     f"[{e['title']}]({path}/)<br>{e['result']}<br>"
                     f"[Text proof]({path}/PROOF.md) · [LaTeX]({path}/{code}.tex) · [Lean]({path}/Proof.lean) | "
                     f"{terms} | {references(e, True)} |")
@@ -108,10 +138,12 @@ def render(items):
             links = []
             for e in groups[label]:
                 code, slug = e["code"], e["slug"]
+                supplement = (f"[Original PDF]({reader(slug + '/original', code)}) · "
+                              if e["original_theorem"] else "")
                 links.append(f"- **[{code}.pdf]({reader(slug, code)})** · [{e['title']}]({slug}/) · "
                              f"[Download]({download(slug, code)}) · [LaTeX]({slug}/{code}.tex) · "
                              f"[Proof]({slug}/PROOF.md) · [Lean]({slug}/Proof.lean) · "
-                             f"{references(e)}")
+                             f"{supplement}{references(e)}")
             grouped.append(f"### {label}\n\n" + "\n".join(links))
     return "\n".join(rows), "\n\n".join(grouped)
 
@@ -152,7 +184,7 @@ def main():
         terms = " ".join(args.terms).casefold().split()
         matches = 0
         for e in items:
-            text = " ".join(str(v) for v in e.values()).casefold()
+            text = " ".join(str(v) for v in e.values() if v is not None).casefold()
             if all(term in text for term in terms):
                 labels = ", ".join([e["reference"], *e["related"]])
                 print(f"{e['code']}  {e['title']}  ·  {labels}  ·  problems/{e['slug']}/")
@@ -172,11 +204,12 @@ def main():
     print(f"Catalog entries: {len(items)}")
     if args.command == "check":
         subprocess.run(["lean", "--version"], cwd=ROOT, check=True)
-        for e in items:
-            if args.core_only and (PROBLEMS / e["slug"] / "lakefile.toml").is_file():
-                print(f"{e['code']} skipped (--core-only)")
-                continue
-            audit(e)
+        for entry in items:
+            for e in editions(entry):
+                if args.core_only and (PROBLEMS / e["slug"] / "lakefile.toml").is_file():
+                    print(f"{e['code']} skipped (--core-only)")
+                    continue
+                audit(e)
 
 
 if __name__ == "__main__":

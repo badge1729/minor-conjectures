@@ -21,7 +21,7 @@ jobs:
       - run: python scripts/check_papers.py
       - name: Compile each standalone source
         run: |
-          for source in problems/*/MC-*.tex; do
+          for source in problems/*/MC-*.tex problems/*/original/MC-*.tex; do
             output=$(mktemp -d)
             for pass in 1 2; do
               pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory="$output" "$source"
@@ -55,7 +55,15 @@ jobs:
       - name: Fetch compiled Mathlib dependencies for MC-0008
         working-directory: problems/0008-liu-median-bisectors
         run: lake exe cache get Mathlib.Analysis.Real.Sqrt Mathlib.Tactic.Linarith Mathlib.Tactic.Positivity Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp
+      - name: Fetch compiled Mathlib dependencies for MC-0009
+        working-directory: problems/0009-bajnok-weak-sum-free
+        run: lake exe cache get Mathlib.Algebra.Group.Pointwise.Finset.Basic Mathlib.GroupTheory.SpecificGroups.Cyclic.Basic Mathlib.GroupTheory.SpecificGroups.Cyclic Mathlib.GroupTheory.Perm.Cycle.Type Mathlib.GroupTheory.Exponent Mathlib.GroupTheory.Coset.Card Mathlib.Data.Nat.Find Mathlib.Tactic.Abel Mathlib.Tactic.FinCases Mathlib.Tactic.Linarith Mathlib.Tactic.NormNum Mathlib.Tactic.Ring
       - run: python scripts/catalog.py check
+      - name: Audit the classification and check the finite examples
+        working-directory: problems/0009-bajnok-weak-sum-free
+        run: |
+          lake env lean Audit.lean
+          python check.py
       - name: Compare the ABC spectrum and certificate through order six
         run: node problems/0005-abc-spectral-radius/Check.mjs
       - name: Check both Rogers-Ramanujan quotients through degree 10000

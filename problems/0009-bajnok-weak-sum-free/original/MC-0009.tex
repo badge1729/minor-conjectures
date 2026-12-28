@@ -1,0 +1,108 @@
+% Standalone source. Compile with Tectonic or run pdflatex twice.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Counterexamples to Bajnok's rank-two weak sum-free conjecture},pdfauthor={badge1729},pdfsubject={MC-0009}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.08}
+\raggedbottom
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\sect}[1]{\par\addvspace{12pt}{\large\bfseries #1\par}\nopagebreak}
+\newcommand{\lead}[1]{\textit{#1.}\enspace}
+\newcommand{\summary}[1]{\begin{quote}\small\textbf{Abstract.} #1\end{quote}}
+\newcommand{\verification}[1]{\par\medskip{\small\raggedright\textit{\href{https://github.com/badge1729/minor-conjectures/blob/main/problems/0009-bajnok-weak-sum-free/original/Proof.lean}{Lean formalization.}}\enspace #1\par}}
+\newcommand{\refs}{\sect{References}\small\raggedright}
+\newcommand{\refitem}[2]{\par\hangindent=1.8em\makebox[1.8em][l]{[#1]}#2\par}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Counterexamples to Bajnok's rank-two\\weak sum-free conjecture\par}
+\vspace{3pt}
+badge1729\quad$\cdot$\quad MC-0009
+\end{center}
+\summary{A weakly sum-free set may contain both $x$ and $2x$. We show that above density $1/3$ such a pair forces a cyclic subgroup of index three when the group order is odd and divisible by $3$ only once. This gives infinitely many counterexamples to a conjecture of Bajnok.}
+
+\sect{1. The conjecture and the result}
+Write $\mathbb Z_m=\mathbb Z/m\mathbb Z$. In a finite abelian group $G$, a set $A$ is \emph{sum-free} if $a+b\notin A$ for every $a,b\in A$. It is \emph{weakly sum-free} if this holds for distinct $a,b$. Write $\mu(G)$ and $\widehat\mu(G)$ for the respective maximum sizes.
+
+For $G=\mathbb Z_r\times\mathbb Z_s$, Bajnok's conjecture [1, Conjecture 12] predicts that $\widehat\mu-\mu$ is zero if $rs$ has a prime factor congruent to $2$ modulo $3$, and one otherwise.
+
+\begin{theorem}
+If $n>1$ and every prime factor of $n$ is $1$ modulo $3$, then
+\[
+ G_n=\mathbb Z_n\times\mathbb Z_{3n}
+ \qquad\Longrightarrow\qquad
+ \widehat\mu(G_n)=\mu(G_n)=n^2 .
+\]
+In particular $n=7^r$ gives a counterexample for each $r\ge1$.
+\end{theorem}
+
+Francis singled out $\mathbb Z_7\times\mathbb Z_{21}$ in [1, p.~11]. Its weak maximum is $49$, one below the predicted $50$. We prove a more general obstruction, starting with the three translates in Francis's proof of [2, Theorem 11].
+
+\sect{2. What a doubled pair forces}
+Let $G=\mathbb Z_3\times H$, where $h=|H|$ is coprime to $6$. Suppose $A$ is weakly sum-free, $|A|>h$, and $x,2x\in A$. Then $0\notin A$, since $0+a=a$ for any nonzero $a\in A$. In particular $x\ne2x$. The sets
+\[
+ A,\qquad x+(A\setminus\{x\}),\qquad 2x+(A\setminus\{x,2x\}) \tag{1}
+\]
+are pairwise disjoint. Weak sum-freeness separates the first from the others. An overlap $x+b=2x+c$ would give $b=x+c\in A$ with $c\ne x$. Their total size is $3|A|-3\ge3h$, so $|A|=h+1$ and (1) partitions $G$.
+
+The last part excludes $4x$ by construction. The middle part could contain $4x$ only if $3x=x+2x\in A$. Thus $4x\in A$, and repeating with $2x$ gives $8x\in A$.
+
+\newpage
+If $x\ne4x$, neither $5x=x+4x$ nor $6x=2x+4x$ belongs to $A$ (also $2x\ne4x$ since $2x\ne0$). Applying (1) to $7x$ gives $7x\in A$. Now $x+7x=8x\in A$ forces $x=7x$. Hence $6x=0$, so $3x=0$ by oddness. This also holds if $x=4x$. Thus \emph{every} doubled pair in $A$ starts with an element of order three.
+
+In fact $A=-A$. Given $a\in A$, if $-a\notin A$ then (1) gives $-a=y+b$ with $y\in\{x,2x\}$ and $b\in A$. Thus $a+b=-y=2y\in A$, forcing $a=b$. Doubling is injective, so $a=y$ and $-a=2y\in A$, a contradiction.
+
+\sect{3. Ordering the elements in one coset}
+Identify $H$ with $\{0\}\times H$. Since $3\nmid h$, the element $x$ generates the complementary factor of order three. Define
+\[
+ C=\{a\in H\setminus\{0\}:x+a\in A\}.
+\]
+For $0\ne a\in H$, (1) and symmetry give $a\in A$, $a\in C$ or $-a\in C$. Indeed, $a=x+b$ gives $x-a=-b\in A$, and $a=2x+b$ gives $x+a=b\in A$. If $a\in A$, then $2a\notin A$ by the order-three conclusion. Applying the same alternatives to $2a$ gives
+\[
+           C\cap\{a,-a,2a,-2a\}\ne\varnothing . \tag{2}
+\]
+
+\lead{A strict total order}For $a,b\in C$ put $a\prec b$ if $b-a\in C$. Opposite elements $d,-d$ cannot both belong to $C$, since then $x+d$ and $x-d$ are distinct and sum to $2x\in A$. If $a\ne b$, then $b-a\notin A$, as adding it to $x+a$ gives $x+b$ and the summands lie in different cosets. Exactly one of $b-a,a-b$ therefore lies in $C$.
+
+A directed triangle would give $d,e,f\in C$ with $d+e+f=0$. But
+\[
+             (x+d)+(x+e)=-(x+f)\in A .
+\]
+Thus $d=e$, and cycling gives $d=e=f$. This contradicts $3d\ne0$. Since every pair is comparable, the absence of directed triangles gives transitivity.
+
+\lead{Descent}If $H$ is trivial it is cyclic. Otherwise (2) gives $C\ne\varnothing$. Let $v$ be its least element. For $u\in C$ different from $v$, we have $u-v\in C$ and $u-v\prec u$ since their difference is $v$. Induction in this finite order gives $C\subseteq\langle v\rangle$. By (2), either $a$ or $2a$ belongs to $\langle v\rangle$ for every $a\in H$. In the second case $a=\tfrac{h+1}{2}(2a)$ also belongs to it, since $h$ is odd. Thus $H$ is cyclic.
+
+\lead{Consequence}If $H$ is noncyclic, every weakly sum-free set of size greater than $h$ is consequently sum-free. A nonzero coset of $H$ is sum-free of size $h$, so the maxima coincide. For $G_n$ we have $H\cong\mathbb Z_n^2$ by the Chinese remainder theorem. It is noncyclic since it has order $n^2$ and exponent $n$. Thus $\widehat\mu(G_n)=\mu(G_n)$ whenever $n>1$ and $\gcd(n,6)=1$. Under the hypotheses of Theorem~1, no prime factor of $3n^2$ is $2$ modulo $3$, so this equality alone refutes the conjecture.
+
+\newpage
+\sect{4. The maxima}
+
+\lead{The ordinary value}Suppose every prime dividing $h$ is $1$ modulo $3$. For a nonempty sum-free set $B$, let $K$ be the stabilizer of $B+B$, and put $q=[G:K]$ and $t=|B+K|/|K|$. Then $B+K$ is disjoint from $B+B$, since the latter is a union of $K$-cosets. By Kneser's theorem [3],
+\[
+  q|K|\ge |B+K|+|B+B|\ge (3t-1)|K| .
+\]
+As $q$ divides $3h$, it is $0$ or $1$ modulo $3$. Thus $3t\le q$, giving $|B|\le h$. The coset attains $h$, proving Theorem~1 with $h=n^2$.
+
+\lead{The cyclic case}If $H$ is cyclic, then $G\cong\mathbb Z_{3h}$. The residues $h,h+1,\ldots,2h$ form a weakly sum-free set, since sums of distinct members lie between $2h+1$ and $4h-1$ before reduction. By (1) any weak set that fails ordinary sum-freeness has size at most $h+1$. Hence, under the same prime condition,
+\[
+  \widehat\mu(G)-\mu(G)=
+  \begin{cases}1&\text{if }G\text{ is cyclic},\\0&\text{otherwise}.\end{cases}
+\]
+Primary decomposition gives $G\cong\mathbb Z_3\times H$ for every abelian group of order $3h$ under this prime condition.
+
+\sect{5. A direct check for $n=7$}
+Here is an independent bound for $G_7$. A weakly sum-free set $A$ with $|A|>49$ would be sum-free by Section~3. If $a,-2a\in A$, then $A,a+A,2a+A$ are pairwise disjoint, as each overlap would give two members differing by $a$ or $-2a$. This is impossible by size. Thus $a\in A$ excludes both $2a$ and $-2a$.
+
+Fix $z\in G_7$. At each position $0\le i<6$, count the signs for which $\pm2^i z\in A$. Adjacent positions cannot both contribute, including the last and first since $2^6\equiv1\bmod 21$. At least five hits require three alternating positions, two with both signs present. The three unsigned terms sum to zero since $1+4+16=21$. Adding the two full positions with matching signs excludes both signs at the third. Thus at most four hits occur per $z$. Each of the twelve signed maps permutes $G_7$, giving $12|A|\le4\cdot147$, a contradiction.
+
+\verification{Lean checks the infinite family and the exact value at $n=7$. The general cyclicity criterion and the calculation using Kneser's theorem are proved here.}
+\refs
+\refitem{1}{P. Francis, \href{https://peterefrancis.com/pdf/The\%20Maximum\%20Size\%20of\%20Weak\%20\%28k\%2C\%20l\%29-Sum-Free\%20Sets.pdf\#page=7}{\emph{The Maximum Size of Weak $(k,l)$-Sum-Free Sets}} (2019), pp.~7, 11.}
+\refitem{2}{P. Francis, \href{https://peterefrancis.com/pdf/Maximal\%20Sizes\%20of\%20Weak\%20\%282\%2C\%201\%29-Sum-Free\%20Sets\%20in\%20Finite\%20Abelian\%20Groups.pdf\#page=7}{\emph{Maximal Sizes of Weak $(2,1)$-Sum-Free Sets in Finite Abelian Groups}} (2020), Theorem~11.}
+\refitem{3}{M. DeVos, \href{https://arxiv.org/abs/1303.3539}{\emph{A short proof of Kneser's addition theorem for abelian groups}} (2013).}
+\end{document}

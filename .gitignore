@@ -5,7 +5,8 @@
 __pycache__/
 .DS_Store
 Thumbs.db
-problems/*/*.aux
-problems/*/*.log
-problems/*/*.out
-problems/*/*.synctex.gz
+problems/**/*.aux
+problems/**/*.log
+problems/**/*.out
+problems/**/*.synctex.gz
+problems/*/replay-*/

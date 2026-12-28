@@ -1,20 +1,25 @@
 {
-  "title": "Counterexamples to Bajnok’s rank-two weak sum-free conjecture",
-  "result": "On ℤ/n × ℤ/(3n), the weak and ordinary maxima both equal n² whenever n > 1 and every prime factor of n is 1 modulo 3.",
+  "title": "Weakly sum-free sets in finite abelian groups of type II",
+  "result": "In type II the ordinary maximum is one third of the order. The weak maximum exceeds it by one exactly for cyclic groups and groups C₃ × C<sub>3w</sub>.",
   "topics": [
     "Additive combinatorics",
     "Finite abelian groups"
   ],
   "keywords": [
-    "Béla Bajnok",
-    "Peter Francis",
-    "weakly sum-free sets",
-    "restricted sumsets",
     "type II",
+    "Béla Bajnok",
+    "rank-two counterexamples",
+    "restricted sumsets",
+    "group exponent",
+    "C₉ × C₉",
     "ℤ₇ × ℤ₂₁"
   ],
   "source": "Peter Francis",
-  "reference": "Conjecture 12 (Bajnok), 2019",
-  "url": "https://peterefrancis.com/pdf/The%20Maximum%20Size%20of%20Weak%20%28k%2C%20l%29-Sum-Free%20Sets.pdf#page=7",
-  "theorem": "Bajnok.mc0009"
+  "reference": "Type II question (2020), pp. 8, 11",
+  "url": "https://peterefrancis.com/pdf/Maximal%20Sizes%20of%20Weak%20%282%2C%201%29-Sum-Free%20Sets%20in%20Finite%20Abelian%20Groups.pdf#page=8",
+  "related": {
+    "Conjecture 12 (Bajnok), 2019": "https://peterefrancis.com/pdf/The%20Maximum%20Size%20of%20Weak%20%28k%2C%20l%29-Sum-Free%20Sets.pdf#page=7"
+  },
+  "theorem": "WeakSum.typeII_classification",
+  "original_theorem": "Bajnok.mc0009"
 }

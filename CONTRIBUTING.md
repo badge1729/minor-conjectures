@@ -35,6 +35,8 @@ Provide a standalone `MC-0001.tex` and its compiled `MC-0001.pdf`, substituting 
 
 In the entry folder, run `tectonic MC-0001.tex` or run `pdflatex MC-0001.tex` twice. Inspect every page and check the log for missing symbols, overflow and unresolved references. When updating MC-0004, also copy `MC-0004.pdf` to `Odd-cycles.pdf` to preserve existing links. The old TeX filename loads the current source.
 
+For a replacement paper with an independent earlier proof, keep the earlier edition in `original/` under the same ID and set `original_theorem` in the entry metadata. Both editions need the PDF, TeX, README, text proof and Lean file. Update the Lean link embedded in the supplement and use the current PDF links from `scripts/catalog.py`. The main reader and download URLs include a hash of the replacement PDF to distinguish it from the earlier cached file.
+
 ### `PROOF.md`
 
 Give a self-contained argument. Explain any reduction to a finite computation and why the checked cases suffice. Identify what the formal theorem establishes and any interpretation needed to recover the mathematical statement.
@@ -47,7 +49,7 @@ When a result needs a library, isolate its Lake project in the entry folder. Com
 
 ## Verification
 
-Install [Python 3.10 or later](https://www.python.org/downloads/) and [elan](https://github.com/leanprover/elan). Run the commands from the repository root. The catalog script uses only the standard library. For a full check, first fetch the Mathlib cache in each Lake project using the instructions for [MC-0005](problems/0005-abc-spectral-radius/#verification) and [MC-0008](problems/0008-liu-median-bisectors/#verification).
+Install [Python 3.10 or later](https://www.python.org/downloads/) and [elan](https://github.com/leanprover/elan). Run the commands from the repository root. The catalog script uses only the standard library. For a full check, first fetch the Mathlib cache in each Lake project using the instructions for [MC-0005](problems/0005-abc-spectral-radius/#verification), [MC-0008](problems/0008-liu-median-bisectors/#verification) and [MC-0009](problems/0009-bajnok-weak-sum-free/#verification).
 
 The PDF checks require Poppler’s `pdftoppm` and `python -m pip install "pypdf>=6,<7"`. The live check uses `curl` after a push to `main`. It verifies that jsDelivr serves the paper as `application/pdf` and that both jsDelivr and GitHub deliver the committed bytes. If a new version is still cached, rerun the check after the cache refreshes. CI checks the committed files and builds each paper from source in a temporary directory.
 

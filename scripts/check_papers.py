@@ -7,7 +7,7 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
-from catalog import PROBLEMS, download, entries, reader, require
+from catalog import PROBLEMS, download, editions, entries, reader, require
 
 
 def inspect(pdf, code, slug):
@@ -68,21 +68,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--remote", action="store_true", help="Check both public PDF routes against main")
     args = parser.parse_args()
-    for entry in entries():
+    for entry in (edition for e in entries() for edition in editions(e)):
         code, slug = entry["code"], entry["slug"]
         pdf = PROBLEMS / slug / f"{code}.pdf"
         count = inspect(pdf, code, slug)
-        names = [pdf.name]
+        urls = [download(slug, code)]
         if code == "MC-0004":
             legacy = pdf.with_name("Odd-cycles.pdf")
             require(legacy.read_bytes() == pdf.read_bytes(), f"Refresh {legacy}")
-            names.append(legacy.name)
+            urls.append(urls[0].rsplit("/", 1)[0] + "/" + legacy.name)
         if args.remote:
             verify_url(reader(slug, code), pdf.read_bytes(), inline=True)
-            for name in names:
-                url = download(slug, code).rsplit("/", 1)[0] + "/" + name
+            for url in urls:
                 verify_url(url, pdf.read_bytes())
-        print(f"{code}: parsed and rendered {count} pages")
+        print(f"{code} ({slug}): parsed and rendered {count} pages")
 
 
 if __name__ == "__main__":
